@@ -34,8 +34,8 @@ const copy = pages.services;
               <div
                 id={`service-${classItem.slug}`}
                 class:list={[
-                  "card-bordered scroll-mt-28 overflow-hidden bg-bg-primary",
-                  comingSoon ? "service-coming-soon" : "card-interactive-subtle",
+                  "card-static scroll-mt-28 overflow-hidden",
+                  comingSoon && "service-coming-soon",
                 ]}
               >
                 {comingSoon && (

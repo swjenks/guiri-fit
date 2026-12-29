@@ -1,3 +1,8 @@
+import {
+  featureImagesInOrder,
+  serviceImageBySlug,
+} from "./serviceImages";
+
 export const siteData = {
   name: "GUIRIFIT",
   /** Internal schedule slot `class` value (display label is localized via i18n/schedule). */
@@ -61,43 +66,37 @@ export const features = [
     title: "Personal Training",
     description:
       "Receive one-on-one training directly from Coach Shawn, specifically tailored to your goals and fitness level.",
-    image:
-      "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[0],
   },
   {
     title: "Group Training",
     description:
       "Want to train with your friends and family? I offer private classes for small groups of 2-4 people.",
-    image:
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[1],
   },
   {
     title: "Outdoor Training (Seasonal)",
     description:
       "Train with other GUIRIFIT members, make new friends, and motivate each other to achieve your goals.",
-    image:
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[2],
   },
   {
     title: "Online Coaching",
     description:
       "Want to train at your own pace and on your own schedule? I offer online coaching for those who prefer to train on their own.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[3],
   },
   {
     title: "Nutrition Support",
     description:
       "Get personalized nutrition plans to complement your workouts and help you achieve your goals.",
-    image:
-      "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[4],
   },
   {
     title: "Community",
     description:
       "Join a supportive community of fellow expats, guiris, and local fitness enthusiasts.",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=80",
+    image: featureImagesInOrder[5],
   },
 ];
 
@@ -109,7 +108,7 @@ export const classes = [
     detailedDescription: "Have specific goals in mind? I'll help you achieve them with a personalized training plan that is tailored to your needs and fitness level.",
     duration: "60 min",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug["personal-training"],
     benefits: ["Personalized training plan", "Goal-specific workouts", "Set to your schedule", "Nutrition guidance included"],
     trainer: "Coach Shawn",
     whatToExpect: "I'll establish your goals, assess your current fitness level, and create a personalized training plan tailored to your needs and abilities.",
@@ -121,7 +120,7 @@ export const classes = [
     detailedDescription: "Want to train with friends and/or family? This is a great way to hold each other accountable and make training more fun and social.",
     duration: "60 min",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug["group-training"],
     benefits: ["Private training", "Group accountability", "Customized to the group", "Fun and engaging"],
     trainer: "Coach Shawn",
     whatToExpect: "I'll establish the groups goals and assess the current fitness level of all participants, and create a personalized training plan tailored to the groups needs and abilities.",
@@ -133,7 +132,7 @@ export const classes = [
     detailedDescription: "Seasonal outdoor training in a local Calisthenics park with other GUIRIFIT members, make new friends, motivate each other, and get some vitamin D while doing it.",
     duration: "60 min",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug["outdoor-training"],
     benefits: ["Outdoor training", "Group accountability", "Fun and engaging", "Different workouts daily"],
     trainer: "Coach Shawn",
     whatToExpect: "This is where it all started! The outdoor seasonal training provides escalations for all exercises to accommodate for all fitness and experience levels. It's based in functional fitness and HIIT-style circuit training with a new routine every day.",
@@ -145,7 +144,7 @@ export const classes = [
     detailedDescription: "Want to train at your own pace and on your own schedule? I'll create a personalized training plan tailored to your needs and abilities, and you can train at your own pace and on your own schedule, recording your progress and reviewing your form and technique with me.",
     duration: "30 min per week",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug["online-coaching"],
     benefits: ["Personalized training plan", "Goal-specific workouts", "Set to your schedule", "Nutrition guidance included"],
     trainer: "Coach Shawn",
     whatToExpect: "I'll establish your goals, assess your current fitness level, and create a personalized training plan tailored to your needs and abilities.",
@@ -157,7 +156,7 @@ export const classes = [
     detailedDescription: "Getting healthy is a lot more than just working out. Whether you're looking to lose weight, gain muscle, or improve your overall health, I'll help you create a personalized nutrition plan tailored to you that is sustainable and realistic.",
     duration: "60 min",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug["nutrition-support"],
     benefits: ["Personalized nutrition", "Goal-specific meals", "Sustainable (No fad diets)", "Based on your lifestyle"],
     trainer: "Coach Shawn",
     whatToExpect: "We'll start with a questionnaire to assess your current diet and lifestyle, and then I'll create a personalized nutrition plan tailored to your goals that is sustainable and realistic and (ideally) based around things you already enjoy. We'll then meet to discuss the plan and make any adjustments as needed.",
@@ -169,7 +168,7 @@ export const classes = [
     detailedDescription: "Many gyms and fitness studios are focused only on the physical aspect of fitness, but I believe that a strong community with motivation from your peers, and no egos is the key to health and happiness. I want to create a community of people who are supportive of each other and who are committed to living a healthy and fit lifestyle.",
     duration: "Lifetime",
     difficulty: "All Levels",
-    image: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+    image: serviceImageBySlug.community,
     benefits: ["Supportive community", "Make new friends", "Motivation from peers", "No judgment"],
     trainer: "Your Peers",
     whatToExpect: "This isn't a class, there's no cost here. The community is built around all of you. We have a WhatsApp group where we can all share our progress, ask questions, support each other, and plan group events such as hikes, dinner & tapas outings, and more!",

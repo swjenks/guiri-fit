@@ -11,7 +11,7 @@ export type UiStrings = {
   joinWhatsApp: string;
   startYourJourney: string;
   aboutMe: string;
-  more: string;
+  learnMore: string;
   comingSoonOverlay: string;
   socialComingSoon: string;
   faqTitle: string;
@@ -68,7 +68,7 @@ const en: UiStrings = {
   joinWhatsApp: "Join us on WhatsApp",
   startYourJourney: "Start Your Journey",
   aboutMe: "About Me",
-  more: "More",
+  learnMore: "Learn More",
   comingSoonOverlay: "Online Options Coming Soon",
   socialComingSoon: "Social Media to come eventually...",
   faqTitle: "Frequently Asked Questions",
@@ -126,7 +126,7 @@ const es: UiStrings = {
   joinWhatsApp: "Únete en WhatsApp",
   startYourJourney: "Empieza tu camino",
   aboutMe: "Sobre mí",
-  more: "Más",
+  learnMore: "Saber más",
   comingSoonOverlay: "Opciones online próximamente",
   socialComingSoon: "Redes sociales próximamente…",
   faqTitle: "Preguntas frecuentes",

@@ -9,7 +9,7 @@ const {
   features,
   isServiceComingSoon,
   serviceComingSoonMessage,
-  serviceCta,
+  siteData,
   pages,
   ui,
 } = getSiteContent(locale);
@@ -30,36 +30,36 @@ const {
       {
         features.map((feature, index) => {
           const service = classes[index];
-          const href = service
+          const learnMoreHref = service
             ? `${localizedPath(locale, "/services")}#service-${service.slug}`
             : localizedPath(locale, "/services");
-          const cta = service
-            ? serviceCta(service.slug, "home")
-            : serviceCta("", "home");
           const comingSoon = service
             ? isServiceComingSoon(service.slug)
             : false;
+          const isCommunity = service?.slug === "community";
+          const communityHref =
+            siteData.whatsappCommunityInviteUrl ||
+            localizedPath(locale, "/contact");
+          const cardHref = isCommunity ? communityHref : learnMoreHref;
+          const cardExternal =
+            isCommunity && Boolean(siteData.whatsappCommunityInviteUrl);
+          const ctaLabel = isCommunity ? ui.joinWhatsApp : ui.learnMore;
+          const ctaIcon = isCommunity
+            ? "ri-whatsapp-line"
+            : "ri-arrow-right-line";
 
-          return (
-            <article
-              class:list={[
-                "group card-bordered flex flex-col overflow-hidden bg-bg-primary",
-                comingSoon
-                  ? "service-coming-soon border-border-primary/80"
-                  : "card-interactive",
-              ]}
-            >
-              {comingSoon && (
-                <div class="service-coming-soon__overlay">
-                  <p class="service-coming-soon__label">
-                    {serviceComingSoonMessage}
-                  </p>
-                </div>
-              )}
+          const cardShellClass = [
+            comingSoon
+              ? "card-static flex flex-col overflow-hidden service-coming-soon border-border-primary/80"
+              : "group card-bordered card-interactive flex flex-col overflow-hidden bg-bg-primary",
+          ];
+
+          const cardBody = (
+            <>
               <div class="relative aspect-video overflow-hidden">
                 <img
                   src={feature.image}
-                  alt={feature.title}
+                  alt=""
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
@@ -72,34 +72,34 @@ const {
                   {feature.description}
                 </p>
                 {!comingSoon && (
-                  <div class="mt-auto flex items-center justify-between gap-4">
-                    <a
-                      href={href}
-                      class="text-primary hover:text-primary-light font-semibold"
-                    >
-                      {ui.more}
-                    </a>
-                    <a
-                      href={cta.href}
-                      class="text-primary hover:text-primary-light font-semibold inline-flex items-center gap-2 text-right"
-                      {...(cta.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                    >
-                      {cta.label}
-                      <i
-                        class={
-                          service?.slug === "community"
-                            ? "ri-whatsapp-line"
-                            : "ri-arrow-right-line"
-                        }
-                        aria-hidden="true"
-                      />
-                    </a>
-                  </div>
+                  <span class="feature-card-cta mt-auto self-end inline-flex items-center gap-2 font-semibold text-primary">
+                    {ctaLabel}
+                    <i class={ctaIcon} aria-hidden="true" />
+                  </span>
                 )}
               </div>
+            </>
+          );
+
+          return comingSoon ? (
+            <article class:list={cardShellClass}>
+              <div class="service-coming-soon__overlay">
+                <p class="service-coming-soon__label">
+                  {serviceComingSoonMessage}
+                </p>
+              </div>
+              {cardBody}
             </article>
+          ) : (
+            <a
+              href={cardHref}
+              class:list={cardShellClass}
+              {...(cardExternal
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
+              {cardBody}
+            </a>
           );
         })
       }

@@ -16,7 +16,11 @@ const { navigation, ui, contactHref } = getSiteContent(locale);
     <div class="flex items-center justify-between py-4">
       <!-- Logo -->
       <div class="shrink-0 flex items-center">
-        <a href={localizedPath(locale, "/")} class="text-primary">
+        <a
+          href={localizedPath(locale, "/")}
+          class="nav-logo-link"
+          aria-label={ui.footerHome}
+        >
           <BrandName />
         </a>
       </div>

@@ -63,9 +63,23 @@ export function getSiteContent(locale: Locale) {
 
   const es = spanishContent;
 
+  const features = es.features.map((feature, index) => ({
+    ...feature,
+    image: EN.features[index]?.image ?? feature.image,
+  }));
+
+  const classes = es.classes.map((service) => ({
+    ...service,
+    image:
+      EN.classes.find((item) => item.slug === service.slug)?.image ??
+      service.image,
+  }));
+
   return {
     ...EN,
     ...es,
+    features,
+    classes,
     locale,
     ui,
     pages,

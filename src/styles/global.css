@@ -9,9 +9,22 @@
   @apply hover:border-border-accent;
 }
 
-/** Standard bordered card shell — pair with `card-interactive` or `card-interactive-subtle`. */
+/** Standard bordered card shell — pair with `card-interactive` for clickable cards. */
 @utility card-bordered {
   @apply rounded-xl border border-border-primary;
+}
+
+/**
+ * Informational cards — no hover; borderless fill using the border token so they
+ * read differently from interactive `card-bordered` + `card-interactive` blocks.
+ */
+@utility card-static {
+  @apply rounded-xl border-0 bg-border-primary/30;
+}
+
+/** Expandable FAQ / disclosure rows — accent border on hover (no bg lift). */
+@utility card-disclosure {
+  @apply card-bordered bg-bg-primary interactive-motion interactive-border-hover focus-within:border-border-accent;
 }
 
 /** Default card hover: accent border + lift (scale + shadow). */
@@ -27,6 +40,11 @@
 /** Border + shadow only (no scale) — optional for non-scaling bordered blocks. */
 @utility card-interactive-border {
   @apply interactive-motion interactive-border-hover hover:shadow-sm;
+}
+
+/** Primary nav logo — home link; matches primary button hover (lift + darker lime). */
+@utility nav-logo-link {
+  @apply inline-block origin-center text-primary interactive-motion hover:scale-[1.03] hover:text-primary-hover;
 }
 
 /** Experience / stat chip on About — not a card. */
@@ -52,7 +70,7 @@
 
 @layer components {
   @media (prefers-reduced-motion: reduce) {
-    :where(.card-interactive, .card-interactive-subtle):hover {
+    :where(.card-interactive, .card-interactive-subtle, .nav-logo-link):hover {
       transform: none;
     }
   }
@@ -66,11 +84,24 @@
     @apply inline-block shrink-0 transition-transform duration-200 ease-out;
   }
 
+  .feature-card-cta {
+    @apply transition-colors duration-200 ease-out;
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a:hover .ri-arrow-right-line,
     a:hover .ri-whatsapp-line,
+    a:focus-visible .ri-arrow-right-line,
+    a:focus-visible .ri-whatsapp-line,
     button:hover .ri-arrow-right-line {
       @apply translate-x-1;
+    }
+  }
+
+  @media (hover: hover) {
+    a:hover .feature-card-cta,
+    a:focus-visible .feature-card-cta {
+      @apply text-primary-light;
     }
   }
 }
@@ -404,15 +435,6 @@ html[data-outdoor-schedule="inactive"]
   @apply pointer-events-none cursor-default;
 }
 
-html[data-outdoor-schedule="active"]
-  [data-schedule-season="summer-winter"]
-  .schedule-event:hover,
-html[data-outdoor-schedule="inactive"]
-  [data-schedule-season="spring-fall"]
-  .schedule-event:hover {
-  @apply scale-100 shadow-sm;
-}
-
 /* Google Calendar–style schedule grid */
 .schedule-calendar {
   @apply overflow-hidden rounded-xl border border-border-primary bg-bg-secondary;
@@ -522,26 +544,12 @@ html[data-outdoor-schedule="inactive"]
   @apply font-medium text-text-primary;
 }
 
-.site-table tbody tr.site-table__row,
-.pricing-compact-table tbody tr.site-table__row {
-  @apply transition-colors duration-150;
-}
-
-.site-table tbody tr.site-table__row:hover td,
-.pricing-compact-table tbody tr.site-table__row:hover td {
-  @apply bg-bg-secondary;
-}
-
 .site-table__total {
   @apply text-right;
 }
 
 .site-table__total-value {
-  @apply font-bold text-primary tabular-nums transition-colors duration-150;
-}
-
-.site-table tbody tr.site-table__row:hover .site-table__total-value {
-  @apply text-border-accent;
+  @apply font-bold text-primary tabular-nums;
 }
 
 .site-table__col-institution {
@@ -553,16 +561,7 @@ html[data-outdoor-schedule="inactive"]
 }
 
 .site-table__institution-cell {
-  @apply w-0 whitespace-nowrap align-middle pr-3 transition-colors duration-150 sm:pr-4 md:min-w-40 md:w-40;
-}
-
-/* Certifications table: group block hover — rules generated in AboutCertifications.astro */
-.certifications-table tbody td {
-  @apply transition-colors duration-150;
-}
-
-.certifications-table tbody tr.site-table__row:hover td {
-  background-color: transparent;
+  @apply w-0 whitespace-nowrap align-middle pr-3 sm:pr-4 md:min-w-40 md:w-40;
 }
 
 .site-table__institution-cell--merged {
@@ -768,34 +767,18 @@ html[data-outdoor-schedule="inactive"]
 }
 
 .schedule-event {
-  @apply absolute z-10 flex min-h-0 flex-col overflow-hidden rounded-md px-1.5 py-1 text-left shadow-sm transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out hover:z-20 hover:scale-[1.02] sm:px-2 sm:py-1.5;
+  @apply absolute z-10 flex min-h-0 flex-col overflow-hidden rounded-md border-0 px-1.5 py-1 text-left shadow-sm sm:px-2 sm:py-1.5;
   left: 4px;
   right: 4px;
   max-width: calc(100% - 8px);
 }
 
 .schedule-event--brand {
-  @apply border-l-[3px] border-primary bg-primary/20 text-text-primary;
+  @apply bg-border-primary/35 text-text-primary;
 }
 
 .schedule-event--open {
-  @apply border-l-[3px] border-border-secondary bg-bg-tertiary/90 text-text-secondary;
-}
-
-.schedule-event--brand:hover,
-.schedule-event--open:hover {
-  @apply border-primary-light bg-primary/30 text-text-primary shadow-md;
-}
-
-@media (hover: none) {
-  .schedule-event:active {
-    @apply scale-[0.99];
-  }
-
-  .schedule-event--brand:active,
-  .schedule-event--open:active {
-    @apply border-primary-light bg-primary/30 text-text-primary;
-  }
+  @apply bg-border-primary/25 text-text-secondary;
 }
 
 .schedule-event-title {

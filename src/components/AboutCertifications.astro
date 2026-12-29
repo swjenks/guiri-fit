@@ -37,12 +37,6 @@ const totalRows = issuers.reduce(
 
 let rowIndex = 0;
 
-const certGroupHoverRules = issuers
-  .map(
-    (issuer) =>
-      `.certifications-table tbody:has(tr[data-cert-group="${issuer.logo}"]:hover) tr[data-cert-group="${issuer.logo}"] td { background-color: var(--color-bg-secondary); }`,
-  )
-  .join("\n");
 ---
 
 <section class="py-20 bg-bg-secondary">
@@ -141,4 +135,3 @@ const certGroupHoverRules = issuers
   </div>
 </section>
 
-<style is:global set:html={certGroupHoverRules} />
