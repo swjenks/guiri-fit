@@ -10,8 +10,7 @@ const { subtitle, footnote, totalColumnLabel, tables } = groupTrainingPackages;
 
 const tableIds = ["duo", "trio", "quad"] as const;
 const groupSizes = [2, 3, 4] as const;
-const groupTabLabel =
-  locale === "es" ? "Tamaño del grupo" : "Group training size";
+const groupTabLabel = ui.groupTrainingSizeTab;
 ---
 
 <div class="max-w-6xl mx-auto mb-16">

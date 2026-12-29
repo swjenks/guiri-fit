@@ -6,6 +6,7 @@ import eptiLogo from "@assets/cert-logos/epti.png";
 import crossfitLogo from "@assets/cert-logos/crossfit.svg";
 import nasmLogo from "@assets/cert-logos/nasm.png";
 import AboutCertifications from "../components/AboutCertifications.astro";
+import AboutMissionSection from "../components/AboutMissionSection.astro";
 import type { Locale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
@@ -85,58 +86,7 @@ const instituteLogos = {
     logos={instituteLogos}
   />
 
-  <!-- Mission Section -->
-  <section class="py-20 bg-bg-primary">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl font-bold text-text-primary mb-8 text-center">
-          {copy.missionTitle}
-        </h2>
-        <div class="prose prose-invert max-w-none">
-          <p
-            class="mission-callout card-bordered card-interactive-subtle mb-8 bg-bg-secondary px-6 py-6 text-xl font-semibold leading-snug text-text-primary md:text-2xl"
-          >
-            I believe that fitness isn't just about how much you can lift, how
-            fast and far you can run, how flexible you are, or how well you eat.
-            It's about what you want your quality of life to be.
-          </p>
-          <p class="text-lg text-text-tertiary mb-6 leading-relaxed">
-            As we age, the risk of chronic conditions like heart disease and
-            osteoporosis rises sharply, but regular physical activity is a
-            powerful tool to mitigate these dangers. Cardiovascular health is
-            significantly improved through aerobic exercise, which lowers blood
-            pressure, reduces cholesterol, and decreases the risk of stroke and
-            heart attack. Simultaneously, bone density naturally declines with
-            age, particularly in post-menopausal women who can lose up to 2% of
-            bone density yearly, making strength training critical to prevent
-            fractures and osteoporosis.
-          </p>
-          <p class="text-lg text-text-tertiary mb-6 leading-relaxed">
-            Functional fitness training addresses these risks by combining
-            aerobic exercise with muscle strengthening and balance work. This
-            combination not only builds lean muscle mass and improves
-            cardiovascular reserve but also enhances mobility and independence.
-            By engaging in regular physical activity, older adults can slow the
-            physiological effects of aging, reduce the risk of falls, and
-            maintain the functional ability needed for daily living.
-          </p>
-          <p class="text-lg text-text-tertiary mb-6 leading-relaxed">
-            Ultimately, staying active is essential for healthy aging and
-            longevity. Research shows that individuals who maintain high levels
-            of physical activity have lower mortality rates and a reduced risk
-            of developing chronic diseases. Whether through brisk walking,
-            resistance training, or balance exercises like Tai Chi, consistent
-            movement helps preserve muscle strength, bone health, and overall
-            vitality, allowing you to live independently and actively for
-            longer.
-          </p>
-          <p class="text-lg text-text-tertiary leading-relaxed">
-            {copy.missionBody}
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <AboutMissionSection copy={copy} />
 
   <!-- Values Section -->
   <section class="py-20 bg-bg-primary">

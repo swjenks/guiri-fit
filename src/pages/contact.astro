@@ -14,14 +14,9 @@ const locale = (Astro.currentLocale ?? "en") as Locale;
 const { siteData, contactInfo, pages } = getSiteContent(locale);
 const copy = pages.contact;
 const hoursHref = localizedPath(locale, "/hours");
-const hoursHere = locale === "es" ? "aquí" : "here";
-const hoursCetLine =
-  locale === "es"
-    ? "Horas en CET. Calendario completo"
-    : "Times shown in CET. See the full calendar";
 
-const springFallContactHours = getContactHoursLines("spring-fall");
-const summerWinterContactHours = getContactHoursLines("summer-winter");
+const springFallContactHours = getContactHoursLines("spring-fall", locale);
+const summerWinterContactHours = getContactHoursLines("summer-winter", locale);
 ---
 
 <Layout title={`${copy.heroTitle} - ${siteData.name}`} description={copy.metaDescription}>
@@ -108,12 +103,12 @@ const summerWinterContactHours = getContactHoursLines("summer-winter");
                     ))
                   }
                   <p class="text-text-tertiary leading-relaxed">
-                    {hoursCetLine}{" "}
+                    {copy.hoursCetLine}{" "}
                     <a
                       href={hoursHref}
                       class="text-primary hover:text-primary-hover underline underline-offset-2"
                     >
-                      {hoursHere}
+                      {copy.hoursLinkLabel}
                     </a>
                     .
                   </p>
@@ -137,12 +132,12 @@ const summerWinterContactHours = getContactHoursLines("summer-winter");
                     ))
                   }
                   <p class="text-text-tertiary leading-relaxed">
-                    {hoursCetLine}{" "}
+                    {copy.hoursCetLine}{" "}
                     <a
                       href={hoursHref}
                       class="text-primary hover:text-primary-hover underline underline-offset-2"
                     >
-                      {hoursHere}
+                      {copy.hoursLinkLabel}
                     </a>
                     .
                   </p>
@@ -154,7 +149,7 @@ const summerWinterContactHours = getContactHoursLines("summer-winter");
           <!-- Social Links -->
           <div class="mt-10">
             <h3 class="text-xl font-semibold text-text-primary mb-4">
-              {locale === "es" ? "Sígueme" : "Follow Us"}
+              {copy.followUs}
             </h3>
             <SocialLinks variant="contact" />
           </div>

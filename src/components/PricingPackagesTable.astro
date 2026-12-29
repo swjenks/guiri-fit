@@ -20,7 +20,13 @@ const rowBorder = (index: number, length: number) =>
 const rowClass = "site-table__row";
 ---
 
-<div class="min-w-0" data-pricing-packages-root>
+<div
+  class="min-w-0"
+  data-pricing-packages-root
+  data-pricing-metric-sessions={table.sessionsPerMonth}
+  data-pricing-metric-effective={table.effectivePerSession}
+  data-pricing-metric-discount={table.discount}
+>
   <div
     class="site-table-card"
   >

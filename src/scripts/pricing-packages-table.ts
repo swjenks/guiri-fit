@@ -1,10 +1,21 @@
 type PricingMetric = "sessions" | "effective" | "discount";
 
-const METRIC_HEADERS: Record<PricingMetric, string> = {
+const DEFAULT_METRIC_HEADERS: Record<PricingMetric, string> = {
   sessions: "Sessions/Month",
   effective: "Effective €/session",
   discount: "Discount",
 };
+
+function metricHeaders(root: HTMLElement): Record<PricingMetric, string> {
+  return {
+    sessions:
+      root.dataset.pricingMetricSessions ?? DEFAULT_METRIC_HEADERS.sessions,
+    effective:
+      root.dataset.pricingMetricEffective ?? DEFAULT_METRIC_HEADERS.effective,
+    discount:
+      root.dataset.pricingMetricDiscount ?? DEFAULT_METRIC_HEADERS.discount,
+  };
+}
 
 function setCompactMetric(root: HTMLElement, metric: PricingMetric) {
   root.querySelectorAll<HTMLElement>("[data-pricing-metric-tab]").forEach((tab) => {
@@ -14,7 +25,7 @@ function setCompactMetric(root: HTMLElement, metric: PricingMetric) {
   });
 
   const header = root.querySelector<HTMLElement>("[data-pricing-metric-header]");
-  if (header) header.textContent = METRIC_HEADERS[metric];
+  if (header) header.textContent = metricHeaders(root)[metric];
 
   root.querySelectorAll<HTMLElement>("[data-pricing-metric-value]").forEach((cell) => {
     cell.hidden = cell.dataset.pricingMetricValue !== metric;

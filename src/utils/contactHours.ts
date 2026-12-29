@@ -1,40 +1,51 @@
 import { fullSchedule, outdoorFullSchedule } from "@data/siteData";
+import type { Locale } from "../i18n/config";
 import {
-  scheduleSeasonCopy,
-  type ScheduleSeasonKind,
-} from "./scheduleSeason";
+  getScheduleSeasonCopy,
+  getScheduleUi,
+  getCalendarDayLabels,
+  translateScheduleClass,
+} from "../i18n/schedule";
+import type { ScheduleSeasonKind } from "./scheduleSeason";
 
 type DaySchedule = typeof fullSchedule.monday;
 
-function formatSlotLine(slots: DaySchedule): string {
+function formatSlotLine(slots: DaySchedule, locale: Locale): string {
   return slots
     .map((slot) => {
+      const classLabel = translateScheduleClass(locale, slot.class);
       if (slot.class === "Open Availability") {
         return slot.time;
       }
-      return `${slot.time} (${slot.class})`;
+      return `${slot.time} (${classLabel})`;
     })
     .join(" · ");
 }
 
-export function getContactHoursLines(season: ScheduleSeasonKind): string[] {
+export function getContactHoursLines(
+  season: ScheduleSeasonKind,
+  locale: Locale = "en",
+): string[] {
   const schedule =
     season === "spring-fall" ? outdoorFullSchedule : fullSchedule;
-  const seasonLabel =
-    season === "spring-fall"
-      ? scheduleSeasonCopy.springFall.title
-      : scheduleSeasonCopy.summerWinter.title;
-  const seasonRange =
-    season === "spring-fall"
-      ? scheduleSeasonCopy.springFall.description
-      : scheduleSeasonCopy.summerWinter.description;
+  const seasonCopy = getScheduleSeasonCopy(locale);
+  const dayLabels = getCalendarDayLabels(locale);
+  const scheduleUi = getScheduleUi(locale);
 
-  const weekdayLine = `Mon–Fri: ${formatSlotLine(schedule.monday)}`;
+  const seasonBlock =
+    season === "spring-fall" ? seasonCopy.springFall : seasonCopy.summerWinter;
+
+  const weekdayLine = `${dayLabels[0]}–${dayLabels[4]}: ${formatSlotLine(schedule.monday, locale)}`;
   const saturdayLine =
     schedule.saturday.length > 0
-      ? `Sat: ${formatSlotLine(schedule.saturday)}`
-      : "Sat: No training";
-  const sundayLine = "Sun: No training";
+      ? `${dayLabels[5]}: ${formatSlotLine(schedule.saturday, locale)}`
+      : `${dayLabels[5]}: ${scheduleUi.noTraining}`;
+  const sundayLine = `${dayLabels[6]}: ${scheduleUi.noTraining}`;
 
-  return [`${seasonLabel} (${seasonRange})`, weekdayLine, saturdayLine, sundayLine];
+  return [
+    `${seasonBlock.title} (${seasonBlock.description})`,
+    weekdayLine,
+    saturdayLine,
+    sundayLine,
+  ];
 }

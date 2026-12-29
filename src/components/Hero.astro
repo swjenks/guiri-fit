@@ -1,7 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import HeroBackgroundImage from "@assets/photo-1534438327276-14e5300c3a48.jpg";
-import HeroForegroundImage from "@assets/shawn.jpeg";
+import heroBg1 from "@assets/guirifit-landing-bg-1.JPG";
+import heroBg2 from "@assets/guirifit-landing-bg-2.JPG";
+import heroBg3 from "@assets/guirifit-landing-bg-3.JPG";
+import heroBg4 from "@assets/guirifit-landing-bg-4.JPG";
+import heroBg5 from "@assets/guirifit-landing-bg-5.JPG";
 import BrandName from "./BrandName.astro";
 import type { Locale } from "../i18n/config";
 import { localizedPath } from "../i18n/paths";
@@ -10,94 +13,79 @@ import { getSiteContent } from "../data/getSiteContent";
 const locale = (Astro.currentLocale ?? "en") as Locale;
 const { siteData, ui, pages, contactHref } = getSiteContent(locale);
 const heroLines = pages.home.heroLines;
+
+const heroBackgrounds = [
+  { src: heroBg1, width: 3567, height: 2675 },
+  { src: heroBg2, width: 2832, height: 3289 },
+  { src: heroBg3, width: 2832, height: 2923 },
+  { src: heroBg4, width: 2832, height: 2794 },
+  { src: heroBg5, width: 2350, height: 3133 },
+] as const;
 ---
 
 <section
   class="relative flex min-h-screen items-center justify-center overflow-hidden pt-20"
 >
-  <!-- Full-bleed background (swap for <video> when ready) -->
-  <div class="absolute inset-0" aria-hidden="true">
-    <Image
-      src={HeroBackgroundImage}
-      alt=""
-      width={1920}
-      height={1080}
-      class="h-full w-full object-cover"
-      loading="eager"
-      fetchpriority="high"
-    />
+  <div class="hero-bg-carousel absolute inset-0" aria-hidden="true">
+    {
+      heroBackgrounds.map((bg, index) => (
+        <div
+          class="hero-bg-slide"
+          style={`--hero-bg-index: ${index}`}
+          data-hero-bg-slide
+        >
+          <div class="hero-bg-slide-motion">
+            <Image
+              src={bg.src}
+              alt=""
+              width={bg.width}
+              height={bg.height}
+              class="h-full w-full object-cover"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+            />
+          </div>
+        </div>
+      ))
+    }
   </div>
 
   <div class="absolute inset-0 bg-bg-primary/80" aria-hidden="true"></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
-      <!-- Text content -->
-      <div class="text-center lg:text-left">
-        <h1 class="hero-tagline mb-6 font-bold text-text-primary">
-          {
-            heroLines.map((line) => (
-              <span class="hero-tagline-line whitespace-nowrap">
-                {line.text}
-                {"suffixBrand" in line && line.suffixBrand ? (
-                  <BrandName class="hero-tagline-brand text-primary" />
-                ) : null}
-              </span>
-            ))
-          }
-        </h1>
-        <p
-          class="hero-tagline-follow text-xl md:text-2xl text-text-secondary mb-8 leading-relaxed"
-        >
-          {siteData.description}
-        </p>
-        <div
-          class="hero-tagline-follow flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center lg:justify-start"
-        >
-          <a
-            href={contactHref}
-            class="bg-primary hover:bg-primary-hover text-bg-primary px-8 py-4 rounded-lg font-bold text-lg transition-all transform inline-flex items-center justify-center gap-3"
-          >
-            {ui.startYourJourney}
-            <i class="ri-arrow-right-line"></i>
-          </a>
-          <a
-            href={localizedPath(locale, "/about")}
-            class="bg-transparent border-2 border-text-primary text-text-primary hover:bg-text-primary hover:text-bg-primary px-8 py-4 rounded-lg font-bold text-lg transition-all inline-flex items-center justify-center"
-          >
-            {ui.aboutMe}
-          </a>
-        </div>
-      </div>
-
-      <!-- Foreground hero image with parallelogram name banner -->
-      <div class="hidden lg:block px-3 py-2">
-        <div
-          class="group hero-profile-parallelogram card-interactive relative mx-auto w-full max-w-md -skew-x-10 overflow-hidden rounded-xl border border-border-primary bg-bg-secondary shadow-2xl"
-        >
-          <div class="absolute inset-0 skew-x-10 origin-center scale-[1.14]">
-            <Image
-              src={HeroForegroundImage}
-              alt={`Fitness training with ${siteData.name}`}
-              width={800}
-              height={1000}
-              class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-110"
-              loading="eager"
-            />
-          </div>
-          <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-            <div
-              class="hero-profile-banner rounded-lg bg-primary px-3 py-4 text-center sm:py-5"
-            >
-              <div class="skew-x-10">
-                <h2 class="text-base font-bold leading-tight text-bg-primary sm:text-lg">
-                  {ui.heroCoachName}
-                </h2>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <div class="relative z-10 mx-auto w-full max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+    <h1 class="hero-tagline mb-6 font-bold text-text-primary">
+      {
+        heroLines.map((line) => (
+          <span class="hero-tagline-line whitespace-nowrap">
+            {line.text}
+            {"suffixBrand" in line && line.suffixBrand ? (
+              <BrandName class="hero-tagline-brand text-primary" />
+            ) : null}
+          </span>
+        ))
+      }
+    </h1>
+    <p
+      class="hero-tagline-follow mx-auto max-w-2xl text-xl text-text-secondary mb-8 leading-relaxed md:text-2xl"
+    >
+      {siteData.description}
+    </p>
+    <div
+      class="hero-tagline-follow flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
+    >
+      <a
+        href={contactHref}
+        class="inline-flex transform items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-lg font-bold text-bg-primary transition-all hover:bg-primary-hover"
+      >
+        {ui.startYourJourney}
+        <i class="ri-arrow-right-line"></i>
+      </a>
+      <a
+        href={localizedPath(locale, "/about")}
+        class="inline-flex items-center justify-center rounded-lg border-2 border-text-primary bg-transparent px-8 py-4 text-lg font-bold text-text-primary transition-all hover:bg-text-primary hover:text-bg-primary"
+      >
+        {ui.aboutMe}
+      </a>
     </div>
   </div>
 

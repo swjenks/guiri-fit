@@ -28,6 +28,15 @@ export type UiStrings = {
   contactFormWhatsAppPlaceholder: string;
   contactFormMessagePlaceholder: string;
   heroCoachName: string;
+  testimonialsTitle: string;
+  groupTrainingSizeTab: string;
+  successStories: {
+    title: string;
+    subtitle: string;
+    before: string;
+    after: string;
+    yearsOld: string;
+  };
   pricingTable: {
     package: string;
     total: string;
@@ -77,6 +86,15 @@ const en: UiStrings = {
   contactFormWhatsAppPlaceholder: "+34 600 000 000",
   contactFormMessagePlaceholder: "Tell me about your fitness goals…",
   heroCoachName: "Coach Shawn",
+  testimonialsTitle: "What Members Say",
+  groupTrainingSizeTab: "Group training size",
+  successStories: {
+    title: "Success Stories",
+    subtitle: "Real transformations from real members",
+    before: "Before",
+    after: "After",
+    yearsOld: "years old",
+  },
   pricingTable: {
     package: "Package",
     total: "Total",
@@ -126,6 +144,15 @@ const es: UiStrings = {
   contactFormWhatsAppPlaceholder: "+34 600 000 000",
   contactFormMessagePlaceholder: "Cuéntame tus objetivos fitness…",
   heroCoachName: "Coach Shawn",
+  testimonialsTitle: "Lo que dicen los miembros",
+  groupTrainingSizeTab: "Tamaño del grupo",
+  successStories: {
+    title: "Historias de éxito",
+    subtitle: "Transformaciones reales de personas reales",
+    before: "Antes",
+    after: "Después",
+    yearsOld: "años",
+  },
   pricingTable: {
     package: "Paquete",
     total: "Total",

@@ -173,16 +173,72 @@ h6 {
   font-weight: 700;
 }
 
+.hero-bg-carousel {
+  --hero-bg-cycle: 30s;
+  --hero-bg-count: 5;
+  background-color: var(--color-bg-primary);
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: hero-bg-slide-fade var(--hero-bg-cycle) linear infinite;
+  animation-delay: calc(
+    var(--hero-bg-index) * var(--hero-bg-cycle) / var(--hero-bg-count)
+  );
+  will-change: opacity;
+}
+
+.hero-bg-slide-motion {
+  height: 100%;
+  width: 100%;
+  transform: scale(1.08);
+  animation: hero-bg-ken-burns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-bg-slide:nth-child(even) .hero-bg-slide-motion {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes hero-bg-slide-fade {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-bg-ken-burns {
+  0% {
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-2.5%, -1.25%, 0);
+  }
+}
+
 .hero-tagline {
-  @apply flex w-full flex-col items-center gap-[0.06em] lg:items-start;
+  @apply flex w-full flex-col items-center gap-[0.06em];
   line-height: 1.08;
   letter-spacing: -0.03em;
 }
 
 .hero-tagline-line {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
-  animation: hero-tagline-fade-up 1.2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  transform: translate3d(0, 28px, 0);
+  animation: hero-tagline-fade-up 0.65s cubic-bezier(0.33, 1, 0.68, 1) forwards;
 }
 
 .hero-tagline-line:nth-child(1) {
@@ -190,11 +246,11 @@ h6 {
 }
 
 .hero-tagline-line:nth-child(2) {
-  animation-delay: 1s;
+  animation-delay: 0.35s;
 }
 
 .hero-tagline-line:nth-child(3) {
-  animation-delay: 2s;
+  animation-delay: 0.7s;
 }
 
 @keyframes hero-tagline-fade-up {
@@ -206,8 +262,8 @@ h6 {
 
 .hero-tagline-follow {
   opacity: 0;
-  animation: hero-tagline-fade-in 1.2s cubic-bezier(0.33, 1, 0.68, 1) forwards;
-  animation-delay: 3s;
+  animation: hero-tagline-fade-in 0.55s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  animation-delay: 1.15s;
 }
 
 @keyframes hero-tagline-fade-in {
@@ -217,6 +273,20 @@ h6 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-bg-slide {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero-bg-slide:first-child {
+    opacity: 1;
+  }
+
+  .hero-bg-slide-motion {
+    animation: none;
+    transform: none;
+  }
+
   .hero-tagline-line,
   .hero-tagline-follow {
     opacity: 1;

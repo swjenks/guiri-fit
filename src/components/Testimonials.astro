@@ -3,17 +3,14 @@ import type { Locale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
-const { testimonials } = getSiteContent(locale);
-
-const sectionTitle =
-  locale === "es" ? "Lo que dicen los miembros" : "What Members Say";
+const { testimonials, ui } = getSiteContent(locale);
 ---
 
 <section class="py-20 bg-bg-primary">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-16">
       <h2 class="text-3xl md:text-4xl font-bold text-text-primary mb-4">
-        {sectionTitle}
+        {ui.testimonialsTitle}
       </h2>
     </div>
 

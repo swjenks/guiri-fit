@@ -13,10 +13,6 @@ const {
   pages,
 } = getSiteContent(locale);
 const copy = pages.services;
-const heroDetail =
-  locale === "es"
-    ? "Personal, grupos reducidos, interior, exterior: lo que busques, lo tenemos."
-    : "1-on-1, private groups, indoor, outdoor - whatever you're looking for, I've got you covered.";
 ---
 
 <Layout title={`${copy.heroTitle} - ${siteData.name}`} description={copy.metaDescription}>
@@ -26,7 +22,7 @@ const heroDetail =
         <h1 class="text-3xl md:text-4xl font-bold text-text-primary mb-6">
           {copy.heroTitle}
         </h1>
-        <p class="text-xl text-text-secondary">{heroDetail}</p>
+        <p class="text-xl text-text-secondary">{copy.heroDetail}</p>
       </div>
 
       <div class="space-y-16">
@@ -69,7 +65,7 @@ const heroDetail =
                     <div class="grid grid-cols-2 gap-4 mb-6">
                       <div>
                         <p class="text-sm text-text-tertiary mb-1">
-                          {locale === "es" ? "Duración" : "Duration"}
+                          {copy.durationLabel}
                         </p>
                         <p class="font-semibold text-text-primary">
                           {classItem.duration}
@@ -77,7 +73,7 @@ const heroDetail =
                       </div>
                       <div>
                         <p class="text-sm text-text-tertiary mb-1">
-                          {locale === "es" ? "Nivel" : "Difficulty"}
+                          {copy.difficultyLabel}
                         </p>
                         <p class="font-semibold text-text-primary">
                           {classItem.difficulty}
@@ -86,7 +82,7 @@ const heroDetail =
                     </div>
 
                     <h3 class="text-lg font-bold text-text-primary mb-3">
-                      {locale === "es" ? "Beneficios" : "Benefits"}
+                      {copy.benefitsLabel}
                     </h3>
                     <ul class="space-y-2 mb-6">
                       {
@@ -100,7 +96,7 @@ const heroDetail =
                     </ul>
 
                     <h3 class="text-lg font-bold text-text-primary mb-3">
-                      {locale === "es" ? "Qué esperar" : "What to Expect"}
+                      {copy.whatToExpectLabel}
                     </h3>
                     <p class="text-text-secondary mb-8 leading-relaxed">
                       {classItem.whatToExpect}

@@ -40,6 +40,13 @@ const en = {
     heroSubtitle: "Get to know your Guiri Coach",
     specializedIn: "Specialized in",
     missionTitle: "My Mission",
+    missionCallout:
+      "I believe that fitness isn't just about how much you can lift, how fast and far you can run, how flexible you are, or how well you eat. It's about what you want your quality of life to be.",
+    missionParagraphs: [
+      "As we age, the risk of chronic conditions like heart disease and osteoporosis rises sharply, but regular physical activity is a powerful tool to mitigate these dangers. Cardiovascular health is significantly improved through aerobic exercise, which lowers blood pressure, reduces cholesterol, and decreases the risk of stroke and heart attack. Simultaneously, bone density naturally declines with age, particularly in post-menopausal women who can lose up to 2% of bone density yearly, making strength training critical to prevent fractures and osteoporosis.",
+      "Functional fitness training addresses these risks by combining aerobic exercise with muscle strengthening and balance work. This combination not only builds lean muscle mass and improves cardiovascular reserve but also enhances mobility and independence. By engaging in regular physical activity, older adults can slow the physiological effects of aging, reduce the risk of falls, and maintain the functional ability needed for daily living.",
+      "Ultimately, staying active is essential for healthy aging and longevity. Research shows that individuals who maintain high levels of physical activity have lower mortality rates and a reduced risk of developing chronic diseases. Whether through brisk walking, resistance training, or balance exercises like Tai Chi, consistent movement helps preserve muscle strength, bone health, and overall vitality, allowing you to live independently and actively for longer.",
+    ],
     missionBody:
       "I provide expert guidance and a supportive environment that empowers everyone that trains with me to push their limits and achieve extraordinary results.",
     valuesTitle: "My Values",
@@ -73,7 +80,10 @@ const en = {
     getInTouch: "Get In Touch",
     hoursTitle: "Hours",
     hoursNote: "Seasonal hours — see the Hours page for the full schedule.",
+    hoursCetLine: "Times shown in CET. See the full calendar",
+    hoursLinkLabel: "here",
     viewHours: "View hours",
+    followUs: "Follow Us",
     mapTitle: "Find Me in Granada",
     mapPlaceholder: "Map loading…",
   },
@@ -103,6 +113,12 @@ const en = {
     metaDescription: "Personal training, groups, outdoor sessions, and more in Granada",
     heroTitle: "Services",
     heroSubtitle: "Training options tailored to your goals and schedule",
+    heroDetail:
+      "1-on-1, private groups, indoor, outdoor - whatever you're looking for, I've got you covered.",
+    durationLabel: "Duration",
+    difficultyLabel: "Difficulty",
+    benefitsLabel: "Benefits",
+    whatToExpectLabel: "What to Expect",
   },
 };
 
@@ -149,6 +165,13 @@ const es: PageCopy = {
     heroSubtitle: "Conoce a tu entrenador Guiri",
     specializedIn: "Especializado en",
     missionTitle: "Mi misión",
+    missionCallout:
+      "Creo que el fitness no va solo de cuánto levantas, qué tan rápido corres, tu flexibilidad o lo bien que comas. Va de la calidad de vida que quieres tener.",
+    missionParagraphs: [
+      "Con la edad aumenta el riesgo de enfermedades crónicas como la cardiovascular y la osteoporosis, pero la actividad física regular es una herramienta muy eficaz para reducir esos riesgos. El ejercicio aeróbico mejora la salud cardiovascular, ayuda a controlar la presión y el colesterol y reduce el riesgo de ictus o infarto. Al mismo tiempo, la densidad ósea disminuye con la edad — especialmente en mujeres posmenopáusicas, que pueden perder hasta un 2 % al año —, por lo que el entrenamiento de fuerza es clave para prevenir fracturas y osteoporosis.",
+      "El entrenamiento funcional aborda estos riesgos combinando trabajo aeróbico, fuerza y equilibrio. Esa mezcla aumenta la masa muscular magra, mejora la reserva cardiovascular y favorece movilidad e independencia. Mantenerse activo ayuda a frenar los efectos fisiológicos del envejecimiento, reducir caídas y conservar la capacidad funcional para la vida diaria.",
+      "En definitiva, moverse con regularidad es esencial para envejecer bien y vivir más años con salud. Los estudios muestran que quienes mantienen alta actividad física tienen menor mortalidad y menos enfermedades crónicas. Ya sea caminando, entrenando fuerza o practicando equilibrio, la constancia cuida músculos, huesos y vitalidad para seguir siendo autónomo y activo.",
+    ],
     missionBody:
       "Ofrezco orientación experta y un entorno de apoyo para que quien entrena conmigo supere sus límites y logre resultados extraordinarios.",
     valuesTitle: "Mis valores",
@@ -182,7 +205,10 @@ const es: PageCopy = {
     getInTouch: "Hablemos",
     hoursTitle: "Horario",
     hoursNote: "Horario según temporada — consulta la página de Horarios.",
+    hoursCetLine: "Horas en CET. Calendario completo",
+    hoursLinkLabel: "aquí",
     viewHours: "Ver horarios",
+    followUs: "Sígueme",
     mapTitle: "Encuéntrame en Granada",
     mapPlaceholder: "Cargando mapa…",
   },
@@ -215,6 +241,12 @@ const es: PageCopy = {
       "Entrenamiento personal, grupos, exterior y más en Granada",
     heroTitle: "Servicios",
     heroSubtitle: "Opciones de entrenamiento adaptadas a tus objetivos y horarios",
+    heroDetail:
+      "Personal, grupos reducidos, interior, exterior: lo que busques, lo tenemos.",
+    durationLabel: "Duración",
+    difficultyLabel: "Nivel",
+    benefitsLabel: "Beneficios",
+    whatToExpectLabel: "Qué esperar",
   },
 };
 
