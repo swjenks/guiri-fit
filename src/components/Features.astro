@@ -5,7 +5,6 @@ import { getSiteContent } from "../data/getSiteContent";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
 const {
-  classes,
   features,
   isServiceComingSoon,
   serviceComingSoonMessage,
@@ -28,15 +27,16 @@ const {
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {
-        features.map((feature, index) => {
-          const service = classes[index];
-          const learnMoreHref = service
-            ? `${localizedPath(locale, "/services")}#service-${service.slug}`
-            : localizedPath(locale, "/services");
-          const comingSoon = service
-            ? isServiceComingSoon(service.slug)
+        features.map((feature) => {
+          const serviceSlug = feature.serviceSlug;
+          const servicesBase = localizedPath(locale, "/services");
+          const learnMoreHref = serviceSlug
+            ? `${servicesBase}#service-${serviceSlug}`
+            : servicesBase;
+          const comingSoon = serviceSlug
+            ? isServiceComingSoon(serviceSlug)
             : false;
-          const isCommunity = service?.slug === "community";
+          const isCommunity = serviceSlug === "community";
           const communityHref =
             siteData.whatsappCommunityInviteUrl ||
             localizedPath(locale, "/contact");

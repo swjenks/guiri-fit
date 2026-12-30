@@ -1,19 +1,27 @@
 ---
 import type { Locale } from "../i18n/config";
+import { localizedPath } from "../i18n/paths";
+import { legalPaths } from "../i18n/legal";
 import { getSiteContent } from "../data/getSiteContent";
 
 const locale = (Astro.currentLocale ?? "en") as Locale;
 const { siteData, ui } = getSiteContent(locale);
 const mailto = `mailto:${siteData.email}`;
+const privacyHref = localizedPath(locale, legalPaths.privacy);
 ---
 
-<form class="bg-bg-primary p-8 rounded-xl border border-border-primary space-y-6">
+<form
+  id="contact-form"
+  class="bg-bg-primary p-8 rounded-xl border border-border-primary space-y-6"
+  novalidate
+>
   <div
     class="rounded-lg border border-border-primary/60 bg-bg-secondary/40 p-4 text-sm leading-relaxed text-text-secondary"
     role="status"
   >
+    <p class="mb-2">{ui.contactFormNotice}</p>
     <p>
-      {ui.contactFormNotice}{" "}
+      {ui.contactFormNoticeEmailFallback}{" "}
       <a
         href={mailto}
         class="font-medium text-primary hover:text-primary-hover underline-offset-2 hover:underline"
@@ -33,6 +41,7 @@ const mailto = `mailto:${siteData.email}`;
       id="name"
       name="name"
       required
+      autocomplete="name"
       class="w-full px-4 py-3 bg-bg-secondary border border-border-primary rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-border-accent transition-colors"
       placeholder={ui.contactFormNamePlaceholder}
     />
@@ -47,6 +56,7 @@ const mailto = `mailto:${siteData.email}`;
       id="email"
       name="email"
       required
+      autocomplete="email"
       class="w-full px-4 py-3 bg-bg-secondary border border-border-primary rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-border-accent transition-colors"
       placeholder={ui.contactFormEmailPlaceholder}
     />
@@ -60,6 +70,7 @@ const mailto = `mailto:${siteData.email}`;
       type="tel"
       id="whatsapp"
       name="whatsapp"
+      autocomplete="tel"
       class="w-full px-4 py-3 bg-bg-secondary border border-border-primary rounded-lg text-text-primary placeholder-text-muted focus:outline-none focus:border-border-accent transition-colors"
       placeholder={ui.contactFormWhatsAppPlaceholder}
     />
@@ -79,11 +90,60 @@ const mailto = `mailto:${siteData.email}`;
     ></textarea>
   </div>
 
+  <div class="flex items-start gap-3">
+    <input
+      type="checkbox"
+      id="privacy-consent"
+      name="privacy-consent"
+      required
+      class="mt-1 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+    />
+    <label for="privacy-consent" class="text-sm leading-relaxed text-text-secondary">
+      {ui.contactFormPrivacyLabelBefore}{" "}
+      <a
+        href={privacyHref}
+        class="font-medium text-primary hover:text-primary-hover underline-offset-2 hover:underline"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {ui.contactFormPrivacyLinkText}
+      </a>{" "}
+      {ui.contactFormPrivacyLabelAfter}
+    </label>
+  </div>
+
+  <p
+    id="contact-form-feedback"
+    class="hidden text-sm text-text-secondary"
+    role="status"
+    aria-live="polite"
+  ></p>
+
   <button
     type="submit"
-    class="flex w-full items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-lg font-bold text-bg-primary transition-all hover:bg-primary-hover"
+    class="btn-interactive flex w-full items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-lg font-bold text-bg-primary hover:bg-primary-hover"
   >
     {ui.contactFormSubmit}
     <i class="ri-send-plane-line"></i>
   </button>
 </form>
+
+<script define:vars={{ pendingMessage: ui.contactFormSubmitPending }}>
+  const form = document.getElementById("contact-form");
+  const feedback = document.getElementById("contact-form-feedback");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form || !(form instanceof HTMLFormElement)) return;
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (feedback) {
+      feedback.textContent = pendingMessage;
+      feedback.classList.remove("hidden");
+    }
+  });
+</script>

@@ -42,7 +42,7 @@ export const contactInfo = [
   },
   {
     icon: "ri-whatsapp-line",
-    title: "WhatsApp",
+    title: "Phone / WhatsApp",
     content: siteData.phone,
     link: `https://wa.me/${siteData.phone.replace(/\D/g, "")}`,
   },
@@ -61,69 +61,97 @@ export const navigation = [
   { name: "Pricing", href: "/pricing" },
 ];
 
-export const features = [
+export type FeatureCard = {
+  title: string;
+  description: string;
+  image: string;
+  /** Anchor on /services; omit to link to the services page only. */
+  serviceSlug?: string;
+};
+
+export const features: FeatureCard[] = [
+  {
+    title: "GUIRIFIT",
+    description:
+      "Join other members in HIIT-style functional training with Coach Shawn. These classes do not exceed 6 people at a time to ensure proper attention to each participant.",
+    image: featureImagesInOrder[0],
+    serviceSlug: "guirifit",
+  },
   {
     title: "Personal Training",
     description:
-      "Receive one-on-one training directly from Coach Shawn, specifically tailored to your goals and fitness level.",
-    image: featureImagesInOrder[0],
-  },
-  {
-    title: "Group Training",
-    description:
-      "Want to train with your friends and family? I offer private classes for small groups of 2-4 people.",
+      "Receive one-on-one training tailored to your goals and fitness level, or train with friends and family in private groups of 2–4 people.",
     image: featureImagesInOrder[1],
+    serviceSlug: "personal-training",
   },
   {
-    title: "Outdoor Training (Seasonal)",
+    title: "Outdoor Training",
     description:
       "Train with other GUIRIFIT members, make new friends, and motivate each other to achieve your goals.",
     image: featureImagesInOrder[2],
+    serviceSlug: "outdoor-training",
   },
   {
     title: "Online Coaching",
     description:
       "Want to train at your own pace and on your own schedule? I offer online coaching for those who prefer to train on their own.",
     image: featureImagesInOrder[3],
+    serviceSlug: "online-coaching",
   },
   {
     title: "Nutrition Support",
     description:
       "Get personalized nutrition plans to complement your workouts and help you achieve your goals.",
     image: featureImagesInOrder[4],
+    serviceSlug: "nutrition-support",
   },
   {
     title: "Community",
     description:
       "Join a supportive community of fellow expats, guiris, and local fitness enthusiasts.",
     image: featureImagesInOrder[5],
+    serviceSlug: "community",
   },
 ];
 
 export const classes = [
   {
+    name: "GUIRIFIT",
+    slug: "guirifit",
+    description: "Small-group HIIT and functional training with Coach Shawn (max 6).",
+    detailedDescription:
+      "Join other members in HIIT-style functional training with Coach Shawn. These classes do not exceed 6 people at a time to ensure proper attention to each participant.",
+    duration: "60 min",
+    difficulty: "All Levels",
+    image: serviceImageBySlug.guirifit,
+    benefits: [
+      "Max 6 participants per class",
+      "HIIT & functional fitness",
+      "Scalable for every level",
+      "Fresh workouts regularly",
+    ],
+    trainer: "Coach Shawn",
+    whatToExpect:
+      "Coach-led sessions with progressions for every exercise, built around functional movement and HIIT-style circuits. Expect variety, accountability, and enough coaching time because class sizes stay small.",
+  },
+  {
     name: "Personal Training",
     slug: "personal-training",
-    description: "1-on-1 training with Coach Shawn.",
-    detailedDescription: "Have specific goals in mind? I'll help you achieve them with a personalized training plan that is tailored to your needs and fitness level.",
+    description: "1-on-1 or private groups of 2–4 with Coach Shawn.",
+    detailedDescription:
+      "Have specific goals in mind? I'll help you achieve them with personalized training tailored to your needs—or train with friends and family in private groups of 2–4 for accountability and a lower cost per person.",
     duration: "60 min",
     difficulty: "All Levels",
     image: serviceImageBySlug["personal-training"],
-    benefits: ["Personalized training plan", "Goal-specific workouts", "Set to your schedule", "Nutrition guidance included"],
+    benefits: [
+      "Solo or small private groups (2–4)",
+      "Personalized training plan",
+      "Goal-specific workouts",
+      "Nutrition guidance included",
+    ],
     trainer: "Coach Shawn",
-    whatToExpect: "I'll establish your goals, assess your current fitness level, and create a personalized training plan tailored to your needs and abilities.",
-  },
-  {
-    name: "Group Training",
-    slug: "group-training",
-    description: "Private classes for small groups of 2-4 people.",
-    detailedDescription: "Want to train with friends and/or family? This is a great way to hold each other accountable and make training more fun and social.",
-    duration: "60 min",
-    difficulty: "All Levels",
-    image: serviceImageBySlug["group-training"],
-    benefits: ["Private training", "Group accountability", "Customized to the group", "Fun and engaging"],
-    trainer: "Coach Shawn",
-    whatToExpect: "I'll establish the groups goals and assess the current fitness level of all participants, and create a personalized training plan tailored to the groups needs and abilities.",
+    whatToExpect:
+      "I'll establish your (or your group's) goals, assess current fitness levels, and build a plan tailored to you. Same quality coaching whether you're training solo or with people you know.",
   },
   {
     name: "Outdoor Training",
@@ -390,11 +418,11 @@ export type TrainerCertificationIssuer = {
 
 export const trainers = [
   {
-    name: "Shawn Jenkins",
-    role: "Coach & Personal Trainer",
+    name: "Coach Shawn",
+    role: "Gym Coach & Personal Trainer",
     specialization: "Functional Fitness and HIIT-Style Circuit Training",
     experience: "25+ years of fitness experience",
-    bio: "I am a newly certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
+    bio: "I am a certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
     image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80",
     certificationIssuers: [
       {
@@ -456,7 +484,7 @@ export const history = [
   {
     year: "2026",
     title: "Turning my passion into a business",
-    description: "I am now a certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
+    description: "I am a certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
   },
 ];
 
@@ -514,66 +542,65 @@ export const nutritionSupportPackages = {
   ] satisfies NutritionServiceRow[],
 };
 
-export const personalTrainingPackages = {
-  footnote:
-    "*Monthly = 4-week blocks. Expiry: 5-pack (90 days), 10-pack (120 days). Contact me directly for plans of more than 3×/week Monthly or if you wish to integrate in off-day training plans.",
-  rows: [
-    {
-      package: "Drop-in / Single",
-      sessionsPerMonth: 1,
-      effectivePerSession: "€30.00",
-      discount: "—",
-      total: "€30",
-    },
-    {
-      package: "5-Pack",
-      sessionsPerMonth: 5,
-      effectivePerSession: "€27.00",
-      discount: "10%",
-      total: "€135",
-    },
-    {
-      package: "10-Pack",
-      sessionsPerMonth: 10,
-      effectivePerSession: "€25.50",
-      discount: "15%",
-      total: "€255",
-    },
-    {
-      package: "1×/week Monthly",
-      sessionsPerMonth: 4,
-      effectivePerSession: "€29.00",
-      discount: "3%",
-      total: "€116",
-    },
-    {
-      package: "2×/week Monthly",
-      sessionsPerMonth: 8,
-      effectivePerSession: "€27.00",
-      discount: "10%",
-      total: "€216",
-    },
-    {
-      package: "3×/week Monthly",
-      sessionsPerMonth: 12,
-      effectivePerSession: "€24.50",
-      discount: "18%",
-      total: "€295",
-    },
-  ] satisfies TrainingPackageRow[],
-};
+const personalTrainingSoloRows = [
+  {
+    package: "Drop-in / Single",
+    sessionsPerMonth: 1,
+    effectivePerSession: "€30.00",
+    discount: "—",
+    total: "€30",
+  },
+  {
+    package: "5-Pack",
+    sessionsPerMonth: 5,
+    effectivePerSession: "€27.00",
+    discount: "10%",
+    total: "€135",
+  },
+  {
+    package: "10-Pack",
+    sessionsPerMonth: 10,
+    effectivePerSession: "€25.50",
+    discount: "15%",
+    total: "€255",
+  },
+  {
+    package: "1×/week Monthly",
+    sessionsPerMonth: 4,
+    effectivePerSession: "€29.00",
+    discount: "3%",
+    total: "€116",
+  },
+  {
+    package: "2×/week Monthly",
+    sessionsPerMonth: 8,
+    effectivePerSession: "€27.00",
+    discount: "10%",
+    total: "€216",
+  },
+  {
+    package: "3×/week Monthly",
+    sessionsPerMonth: 12,
+    effectivePerSession: "€24.50",
+    discount: "18%",
+    total: "€295",
+  },
+] satisfies TrainingPackageRow[];
 
-export type GroupTrainingPricingTable = {
+export type PersonalTrainingPricingTable = {
   title: string;
   rows: TrainingPackageRow[];
 };
 
-export const groupTrainingPackages = {
-  subtitle: "2-4 people • Lower cost per person • Better results together",
+export const personalTrainingPackages = {
   footnote:
     "*Monthly = 4-week blocks. Expiry: 5-pack (90 days), 10-pack (120 days). Contact me directly for plans of more than 3×/week Monthly or if you wish to integrate in off-day training plans.",
   totalColumnLabel: "Total /person",
   tables: [
+    {
+      title: "Solo (1 person)",
+      rows: personalTrainingSoloRows,
+    },
     {
       title: "Duo (2 people)",
       rows: [
@@ -715,7 +742,43 @@ export const groupTrainingPackages = {
         },
       ],
     },
-  ] satisfies GroupTrainingPricingTable[],
+  ] satisfies PersonalTrainingPricingTable[],
+};
+
+/** Drop-in €11 — discounts vs €11.00/session. */
+export const guirifitTrainingPackages = {
+  footnote:
+    "*Monthly = 4-week blocks. 4-pack expiry: 60 days.",
+  rows: [
+    {
+      package: "Drop-in",
+      sessionsPerMonth: 1,
+      effectivePerSession: "€11.00",
+      discount: "—",
+      total: "€11",
+    },
+    {
+      package: "4-Pack",
+      sessionsPerMonth: 4,
+      effectivePerSession: "€10.00",
+      discount: "9%",
+      total: "€40",
+    },
+    {
+      package: "2×/week Monthly",
+      sessionsPerMonth: 8,
+      effectivePerSession: "€9.38",
+      discount: "15%",
+      total: "€75",
+    },
+    {
+      package: "3×/week Monthly",
+      sessionsPerMonth: 12,
+      effectivePerSession: "€7.50",
+      discount: "32%",
+      total: "€90",
+    },
+  ] satisfies TrainingPackageRow[],
 };
 
 export const outdoorTrainingPackages = {
@@ -792,7 +855,7 @@ export const paymentOptions = {
   },
   freeConsultation: {
     title: "Free 20 minute Consultation",
-    description: "Only valid to Personal and Group Training options.",
+    description: "Valid for GUIRIFIT and Personal Training options.",
   },
 };
 
@@ -804,7 +867,7 @@ export const pricingFaqs = [
   },
   {
     question:
-      "If I'm signed up for Personal or Group training, are seasonal outdoor classes included?",
+      "If I'm signed up for GUIRIFIT or Personal Training, are seasonal outdoor classes included?",
     answer: "No, these are separate options.",
   },
   {

@@ -1,0 +1,182 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BrandName from "../BrandName.astro";
+import LawyerReviewBanner from "./LawyerReviewBanner.astro";
+import type { Locale } from "../../i18n/config";
+import { localizedPath } from "../../i18n/paths";
+import { getLegal, legalPaths } from "../../i18n/legal";
+import type { PrintFormContent } from "../../i18n/legal/types";
+
+interface Props {
+  content: PrintFormContent;
+}
+
+const locale = (Astro.currentLocale ?? "en") as Locale;
+const { t } = getLegal(locale);
+const { content } = Astro.props;
+const backHref = localizedPath(locale, legalPaths.clientForms);
+const backLabel =
+  locale === "es" ? "Volver a documentos" : "Back to all forms";
+---
+
+<Layout title={`${content.metaTitle} - GUIRIFIT`}>
+  <section class="page-hero-bg pb-16 print-form-page">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div class="no-print mb-6 flex flex-wrap items-center gap-4">
+        <a
+          href={backHref}
+          class="inline-flex items-center gap-2 text-primary hover:text-primary-light font-semibold"
+        >
+          <i class="ri-arrow-left-line" aria-hidden="true"></i>
+          {backLabel}
+        </a>
+        <button
+          type="button"
+          class="btn-interactive inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-semibold text-bg-primary hover:bg-primary-hover"
+          onclick="window.print()"
+        >
+          <i class="ri-printer-line" aria-hidden="true"></i>
+          {locale === "es" ? "Imprimir" : "Print"}
+        </button>
+      </div>
+
+      {content.lawyerBanner.trim() ? (
+        <LawyerReviewBanner message={content.lawyerBanner} />
+      ) : null}
+
+      <article class="print-form card-static bg-bg-primary p-6 md:p-10">
+        <header class="mb-12 pb-2 text-center">
+          <BrandName class="text-3xl uppercase tracking-[0.08em]" />
+          <h1 class="mt-4 font-heading text-lg font-bold uppercase tracking-[0.06em] text-text-primary">
+            {content.title}
+          </h1>
+          {
+            content.subtitle ? (
+              <p class="mt-2 text-text-secondary">{t(content.subtitle)}</p>
+            ) : null
+          }
+          {
+            content.instructions.trim() ? (
+              <p class="mt-4 text-sm text-text-tertiary">
+                {t(content.instructions)}
+              </p>
+            ) : null
+          }
+        </header>
+
+        <div class="mt-10 space-y-6">
+          {
+            content.fields.map((field) => {
+              if (field.kind === "heading") {
+                return (
+                  <h2 class="font-heading border-b border-border-primary pb-2 pt-4 text-sm font-bold uppercase tracking-[0.08em] text-text-primary">
+                    {t(field.text)}
+                  </h2>
+                );
+              }
+              if (field.kind === "paragraph") {
+                return (
+                  <p class="text-text-secondary leading-relaxed">
+                    {t(field.text)}
+                  </p>
+                );
+              }
+              if (field.kind === "checkbox") {
+                return (
+                  <label class="print-form-checkbox flex items-start gap-3 text-text-secondary">
+                    <span class="mt-1 h-4 w-4 shrink-0 border border-border-primary" />
+                    <span>{t(field.label)}</span>
+                  </label>
+                );
+              }
+              if (field.kind === "spacer") {
+                return <div class="h-4" aria-hidden="true" />;
+              }
+              if (field.kind === "pageBreak") {
+                return (
+                  <div
+                    class="print-page-break my-2 border-t border-dashed border-border-primary/40 pt-2 text-center text-xs text-text-tertiary no-print"
+                    aria-hidden="true"
+                  >
+                    {locale === "es" ? "— Nueva página en PDF —" : "— New page in PDF —"}
+                  </div>
+                );
+              }
+              if (field.kind === "textRow2") {
+                return (
+                  <div class="grid gap-6 sm:grid-cols-2">
+                    {field.left.label.trim() ? (
+                      <div>
+                        <p class="mb-2 font-medium text-text-primary">
+                          {t(field.left.label)}
+                        </p>
+                        <div class="print-form-line" />
+                      </div>
+                    ) : null}
+                    {field.right.label.trim() ? (
+                      <div>
+                        <p class="mb-2 font-medium text-text-primary">
+                          {t(field.right.label)}
+                        </p>
+                        <div class="print-form-line" />
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              }
+              if (field.kind === "multiline") {
+                return (
+                  <div>
+                    <p class="mb-2 font-medium text-text-primary">
+                      {t(field.label)}
+                    </p>
+                    <div
+                      class:list={[
+                        "print-form-lines",
+                        field.fillRemainder
+                          ? "print-form-lines--parq-details"
+                          : "print-form-lines--tall",
+                      ]}
+                    />
+                  </div>
+                );
+              }
+              if (field.kind === "text") {
+                return (
+                  <div class={field.wide ? "" : "sm:max-w-md"}>
+                    <p class="mb-2 font-medium text-text-primary">
+                      {t(field.label)}
+                    </p>
+                    <div class="print-form-line" />
+                  </div>
+                );
+              }
+              return null;
+            })
+          }
+        </div>
+
+        <footer class="mt-12 space-y-8 border-t border-border-primary pt-8">
+          <div>
+            <p class="mb-3 font-medium text-text-primary">
+              {content.signatureBlock.dateLabel}
+            </p>
+            <div class="print-form-line sm:max-w-[12rem]" />
+          </div>
+          <div>
+            <p class="mb-3 font-medium text-text-primary">
+              {content.signatureBlock.clientLabel}
+            </p>
+            <div class="print-signature-box" />
+          </div>
+          <div>
+            <p class="mb-3 font-medium text-text-primary">
+              {content.signatureBlock.trainerLabel}
+            </p>
+            <div class="print-signature-box" />
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+</Layout>

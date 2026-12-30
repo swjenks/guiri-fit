@@ -1,0 +1,65 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import LawyerReviewBanner from "./LawyerReviewBanner.astro";
+import type { Locale } from "../../i18n/config";
+import { getLegal } from "../../i18n/legal";
+import type { LegalPageContent } from "../../i18n/legal/types";
+
+interface Props {
+  content: LegalPageContent;
+}
+
+const locale = (Astro.currentLocale ?? "en") as Locale;
+const { t } = getLegal(locale);
+const { content } = Astro.props;
+---
+
+<Layout title={`${content.metaTitle} - GUIRIFIT`} description={content.metaDescription}>
+  <section class="page-hero-bg pb-16">
+    <div class="legal-prose mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h1 class="mb-2 text-3xl font-bold text-text-primary md:text-4xl">
+        {content.title}
+      </h1>
+      <p class="mb-8 text-sm text-text-tertiary">
+        {locale === "es" ? "Última actualización: " : "Last updated: "}
+        {content.lastUpdated}
+      </p>
+
+      {content.lawyerBanner.trim() ? (
+        <LawyerReviewBanner message={content.lawyerBanner} />
+      ) : null}
+
+      {
+        content.intro?.map((paragraph) => (
+          <p class="mb-4 text-text-secondary leading-relaxed">{t(paragraph)}</p>
+        ))
+      }
+
+      {
+        content.sections.map((section) => (
+          <section class="mb-10" id={section.id}>
+            <h2 class="mb-3 text-xl font-bold text-text-primary">
+              {section.title}
+            </h2>
+            {
+              section.paragraphs.map((paragraph) => (
+                <p class="mb-3 text-text-secondary leading-relaxed">
+                  {t(paragraph)}
+                </p>
+              ))
+            }
+            {
+              section.bullets && (
+                <ul class="list-disc space-y-2 pl-6 text-text-secondary">
+                  {section.bullets.map((item) => (
+                    <li>{t(item)}</li>
+                  ))}
+                </ul>
+              )
+            }
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

@@ -1,13 +1,14 @@
 import type { Locale } from "../../i18n/config";
 import type {
-  GroupTrainingPricingTable,
   NutritionServiceRow,
+  PersonalTrainingPricingTable,
   TrainingPackageRow,
 } from "../siteData";
 
 const packageNamesEs: Record<string, string> = {
   "Drop-in / Single": "Sesión suelta",
   "Drop-in": "Sesión suelta",
+  "4-Pack": "Pack de 4",
   "5-Pack": "Pack de 5",
   "10-Pack": "Pack de 10",
   "1×/week Monthly": "1×/sem. mensual",
@@ -34,34 +35,18 @@ export function localizePersonalTrainingPackages(
   locale: Locale,
   source: {
     footnote: string;
-    rows: TrainingPackageRow[];
-  },
-) {
-  if (locale === "en") return source;
-  return {
-    footnote:
-      "*Mensual = bloques de 4 semanas. Caducidad: pack 5 (90 días), pack 10 (120 días). Contáctame para planes de más de 3×/sem. mensual o para integrar entrenamiento en días libres.",
-    rows: localizeRows(locale, source.rows),
-  };
-}
-
-export function localizeGroupTrainingPackages(
-  locale: Locale,
-  source: {
-    subtitle: string;
-    footnote: string;
     totalColumnLabel: string;
-    tables: GroupTrainingPricingTable[];
+    tables: PersonalTrainingPricingTable[];
   },
 ) {
   if (locale === "en") return source;
   const tableTitles: Record<string, string> = {
+    "Solo (1 person)": "Individual (1 persona)",
     "Duo (2 people)": "Dúo (2 personas)",
     "Trio (3 people)": "Trío (3 personas)",
     "Quad (4 people)": "Cuatro (4 personas)",
   };
   return {
-    subtitle: "2-4 personas • Menor coste por persona • Mejores resultados juntos",
     footnote:
       "*Mensual = bloques de 4 semanas. Caducidad: pack 5 (90 días), pack 10 (120 días). Contáctame para planes de más de 3×/sem. mensual o para integrar entrenamiento en días libres.",
     totalColumnLabel: "Total /persona",
@@ -70,6 +55,18 @@ export function localizeGroupTrainingPackages(
       title: tableTitles[table.title] ?? table.title,
       rows: localizeRows(locale, table.rows),
     })),
+  };
+}
+
+export function localizeGuirifitTrainingPackages(
+  locale: Locale,
+  source: { footnote: string; rows: TrainingPackageRow[] },
+) {
+  if (locale === "en") return source;
+  return {
+    footnote:
+      "*Mensual = bloques de 4 semanas. Pack de 4: caducidad 60 días.",
+    rows: localizeRows(locale, source.rows),
   };
 }
 

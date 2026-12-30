@@ -4,6 +4,7 @@ export type UiStrings = {
   navContact: string;
   languageNavLabel: string;
   footerQuickLinks: string;
+  footerLegal: string;
   footerContact: string;
   footerHome: string;
   footerRights: string;
@@ -19,6 +20,11 @@ export type UiStrings = {
   faqContact: string;
   contactFormSubmit: string;
   contactFormNotice: string;
+  contactFormNoticeEmailFallback: string;
+  contactFormPrivacyLabelBefore: string;
+  contactFormPrivacyLinkText: string;
+  contactFormPrivacyLabelAfter: string;
+  contactFormSubmitPending: string;
   contactFormFullName: string;
   contactFormEmail: string;
   contactFormWhatsApp: string;
@@ -61,6 +67,7 @@ const en: UiStrings = {
   navContact: "Contact",
   languageNavLabel: "Language",
   footerQuickLinks: "Quick Links",
+  footerLegal: "Legal",
   footerContact: "Contact Me",
   footerHome: "Home",
   footerRights: "All rights reserved.",
@@ -76,7 +83,15 @@ const en: UiStrings = {
   faqContact: "Contact Me",
   contactFormSubmit: "Send Message",
   contactFormNotice:
-    "This form is still under construction. For now, please email me directly at",
+    "Your data will be used only to respond to this enquiry. The form is not yet connected to email on the server.",
+  contactFormNoticeEmailFallback:
+    "Until it is enabled, please email me directly at",
+  contactFormPrivacyLabelBefore: "I have read the",
+  contactFormPrivacyLinkText: "Privacy Policy",
+  contactFormPrivacyLabelAfter:
+    "and agree to the processing of my data to handle this contact request.",
+  contactFormSubmitPending:
+    "Online sending is coming soon. Use the email link above or copy your message after checking the privacy box.",
   contactFormFullName: "Full Name",
   contactFormEmail: "Email Address",
   contactFormWhatsApp: "WhatsApp",
@@ -119,6 +134,7 @@ const es: UiStrings = {
   navContact: "Contacto",
   languageNavLabel: "Idioma",
   footerQuickLinks: "Enlaces",
+  footerLegal: "Información legal",
   footerContact: "Contacto",
   footerHome: "Inicio",
   footerRights: "Todos los derechos reservados.",
@@ -134,7 +150,15 @@ const es: UiStrings = {
   faqContact: "Contacto",
   contactFormSubmit: "Enviar mensaje",
   contactFormNotice:
-    "Este formulario está en construcción. Por ahora, escríbeme directamente a",
+    "Sus datos se usarán solo para responder a esta consulta. El formulario aún no está conectado al correo en el servidor.",
+  contactFormNoticeEmailFallback:
+    "Hasta que esté activo, escríbame directamente a",
+  contactFormPrivacyLabelBefore: "He leído la",
+  contactFormPrivacyLinkText: "Política de privacidad",
+  contactFormPrivacyLabelAfter:
+    "y acepto el tratamiento de mis datos para atender esta solicitud de contacto.",
+  contactFormSubmitPending:
+    "El envío en línea llegará pronto. Use el enlace de correo arriba o copie su mensaje tras marcar la casilla de privacidad.",
   contactFormFullName: "Nombre completo",
   contactFormEmail: "Correo electrónico",
   contactFormWhatsApp: "WhatsApp",

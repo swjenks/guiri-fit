@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import LawyerReviewBanner from "./LawyerReviewBanner.astro";
+import type { Locale } from "../../i18n/config";
+import { getLegal } from "../../i18n/legal";
+
+const locale = (Astro.currentLocale ?? "en") as Locale;
+const { clientFormsIndex: content, t } = getLegal(locale);
+---
+
+<Layout
+  title={`${content.metaTitle} - GUIRIFIT`}
+  description={content.metaDescription}
+>
+  <section class="page-hero-bg pb-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <h1 class="mb-6 text-3xl font-bold text-text-primary md:text-4xl">
+        {content.title}
+      </h1>
+
+      {content.lawyerBanner.trim() ? (
+        <LawyerReviewBanner message={content.lawyerBanner} />
+      ) : null}
+
+      {
+        content.intro.map((paragraph) => (
+          <p class="mb-4 text-lg text-text-secondary leading-relaxed">
+            {t(paragraph)}
+          </p>
+        ))
+      }
+
+      <a
+        href={content.intakePdf.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group card-bordered card-interactive mt-8 flex flex-col bg-bg-primary p-6"
+      >
+        <h2 class="text-xl font-bold text-text-primary mb-2">
+          {content.intakePdf.title}
+        </h2>
+        <p class="text-text-secondary mb-6 flex-1 leading-relaxed">
+          {content.intakePdf.description}
+        </p>
+        <span class="feature-card-cta mt-auto self-end inline-flex items-center gap-2 font-semibold text-primary">
+          {content.intakePdf.openLabel}
+          <i class="ri-external-link-line" aria-hidden="true"></i>
+        </span>
+      </a>
+    </div>
+  </section>
+</Layout>

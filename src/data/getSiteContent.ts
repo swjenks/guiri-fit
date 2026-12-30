@@ -4,7 +4,7 @@ import { getPages } from "../i18n/pages";
 import { getUi } from "../i18n/ui";
 import * as EN from "./siteData";
 import {
-  localizeGroupTrainingPackages,
+  localizeGuirifitTrainingPackages,
   localizeNutritionPackages,
   localizeOutdoorTrainingPackages,
   localizePersonalTrainingPackages,
@@ -46,11 +46,15 @@ export function getSiteContent(locale: Locale) {
       pages,
       contactHref,
       pricingSectionCopy: {
+        guirifit: {
+          title: "GUIRIFIT",
+          subtitle: "Max 6 per class • HIIT-style functional training",
+        },
         personalTraining: {
           title: "Personal Training",
-          subtitle: "Base rate €30/session • Volume discounts up to 18%",
+          subtitle:
+            "1–4 people • Base rate €30/session for solo • Volume discounts up to 18% • Better results together",
         },
-        groupTraining: { title: "Group Training" },
         outdoor: { title: "Outdoor Training (Seasonal)" },
         nutrition: { title: "Nutrition Support" },
         onlineCoaching: { title: "Online Coaching", tbd: "All options TBD" },
@@ -66,6 +70,7 @@ export function getSiteContent(locale: Locale) {
   const features = es.features.map((feature, index) => ({
     ...feature,
     image: EN.features[index]?.image ?? feature.image,
+    serviceSlug: EN.features[index]?.serviceSlug,
   }));
 
   const classes = es.classes.map((service) => ({
@@ -84,13 +89,13 @@ export function getSiteContent(locale: Locale) {
     ui,
     pages,
     contactHref,
+    guirifitTrainingPackages: localizeGuirifitTrainingPackages(
+      locale,
+      EN.guirifitTrainingPackages,
+    ),
     personalTrainingPackages: localizePersonalTrainingPackages(
       locale,
       EN.personalTrainingPackages,
-    ),
-    groupTrainingPackages: localizeGroupTrainingPackages(
-      locale,
-      EN.groupTrainingPackages,
     ),
     outdoorTrainingPackages: localizeOutdoorTrainingPackages(
       locale,

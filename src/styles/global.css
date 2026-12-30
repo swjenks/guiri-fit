@@ -32,6 +32,14 @@
   @apply interactive-motion interactive-border-hover hover:scale-[1.03] hover:shadow-md;
 }
 
+/**
+ * Primary/secondary CTAs (`<button>`, button-styled `<a>`).
+ * Do not use on in-card `feature-card-cta` mimic text — the parent card handles hover.
+ */
+@utility btn-interactive {
+  @apply origin-center interactive-motion hover:scale-[1.03] hover:shadow-md;
+}
+
 /** Wide/full-width cards: lighter lift (1% scale + softer shadow). */
 @utility card-interactive-subtle {
   @apply interactive-motion interactive-border-hover hover:scale-[1.01] hover:shadow-sm;
@@ -70,7 +78,12 @@
 
 @layer components {
   @media (prefers-reduced-motion: reduce) {
-    :where(.card-interactive, .card-interactive-subtle, .nav-logo-link):hover {
+    :where(
+      .card-interactive,
+      .card-interactive-subtle,
+      .nav-logo-link,
+      .btn-interactive
+    ):hover {
       transform: none;
     }
   }
@@ -80,6 +93,7 @@
 @layer components {
   a .ri-arrow-right-line,
   a .ri-whatsapp-line,
+  a .ri-external-link-line,
   button .ri-arrow-right-line {
     @apply inline-block shrink-0 transition-transform duration-200 ease-out;
   }
@@ -91,8 +105,10 @@
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     a:hover .ri-arrow-right-line,
     a:hover .ri-whatsapp-line,
+    a:hover .ri-external-link-line,
     a:focus-visible .ri-arrow-right-line,
     a:focus-visible .ri-whatsapp-line,
+    a:focus-visible .ri-external-link-line,
     button:hover .ri-arrow-right-line {
       @apply translate-x-1;
     }
@@ -783,6 +799,70 @@ html[data-outdoor-schedule="inactive"]
 
 .schedule-event-title {
   @apply truncate text-[11px] font-semibold leading-tight sm:text-xs;
+}
+
+/* Printable client onboarding forms */
+.print-form-line {
+  @apply h-9 border-b border-border-primary;
+}
+
+.print-form-lines {
+  @apply min-h-24 border border-border-primary rounded-md;
+}
+
+.print-form-lines--tall {
+  @apply min-h-32;
+}
+
+.print-signature-box {
+  @apply flex min-h-32 items-center justify-center rounded-md border-2 border-dashed border-border-primary bg-bg-secondary/30 px-4 py-6;
+}
+
+.print-form-lines--parq-details {
+  @apply min-h-48;
+}
+
+@media print {
+  .print-page-break {
+    break-before: page;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 0;
+    visibility: hidden;
+  }
+}
+
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-form-page {
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  .print-form {
+    border: none !important;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  .print-form .text-text-primary,
+  .print-form .text-text-secondary,
+  .print-form .text-text-tertiary {
+    color: black !important;
+  }
+
+  .print-form-line,
+  .print-form-lines {
+    border-color: #333 !important;
+  }
 }
 
 .schedule-event-time {

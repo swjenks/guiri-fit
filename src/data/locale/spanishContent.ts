@@ -25,7 +25,7 @@ export const spanishContent = {
     },
     {
       icon: "ri-whatsapp-line",
-      title: "WhatsApp",
+      title: "Teléfono / WhatsApp",
       content: enSiteData.phone,
       link: `https://wa.me/${enSiteData.phone.replace(/\D/g, "")}`,
     },
@@ -38,88 +38,81 @@ export const spanishContent = {
   ],
   features: [
     {
+      title: "GUIRIFIT",
+      description:
+        "Entrena con otros socios en sesiones funcionales estilo HIIT con Coach Shawn. Las clases no superan 6 personas para poder atender bien a cada participante.",
+      image: "",
+    },
+    {
       title: "Entrenamiento personal",
       description:
-        "Entrenamiento uno a uno con Coach Shawn, adaptado a tus objetivos y nivel.",
-      image:
-        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=600&fit=crop&q=80",
+        "Entrenamiento uno a uno adaptado a tus objetivos y nivel, o clases privadas con amigos o familia en grupos de 2 a 4 personas.",
+      image: "",
     },
     {
-      title: "Entrenamiento grupal",
-      description:
-        "¿Quieres entrenar con amigos o familia? Clases privadas para grupos de 2 a 4 personas.",
-      image:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
-    },
-    {
-      title: "Entrenamiento al aire libre (temporada)",
+      title: "Entrenamiento al aire libre",
       description:
         "Entrena con otros miembros de GUIRIFIT, conoce gente nueva y motivaos mutuamente.",
-      image:
-        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+      image: "",
     },
     {
       title: "Coaching online",
       description:
         "Entrena a tu ritmo y horario con planes y seguimiento a distancia.",
-      image:
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop&q=80",
+      image: "",
     },
     {
       title: "Apoyo nutricional",
       description:
         "Planes de nutrición personalizados que complementan tu entrenamiento.",
-      image:
-        "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=800&h=600&fit=crop&q=80",
+      image: "",
     },
     {
       title: "Comunidad",
       description:
         "Únete a una comunidad de expats, guiris y aficionados al fitness local.",
-      image:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=600&fit=crop&q=80",
+      image: "",
     },
   ],
   classes: [
     {
-      name: "Entrenamiento personal",
-      slug: "personal-training",
-      description: "Entrenamiento 1 a 1 con Coach Shawn.",
+      name: "GUIRIFIT",
+      slug: "guirifit",
+      description:
+        "Entrenamiento funcional y HIIT en grupos reducidos con Coach Shawn (máx. 6).",
       detailedDescription:
-        "¿Objetivos concretos? Te ayudo a alcanzarlos con un plan personalizado según tus necesidades y nivel.",
+        "Entrena con otros socios en sesiones funcionales estilo HIIT con Coach Shawn. Las clases no superan 6 personas para poder atender bien a cada participante.",
       duration: "60 min",
       difficulty: "Todos los niveles",
-      image:
-        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+      image: "",
       benefits: [
+        "Máx. 6 participantes por clase",
+        "HIIT y fitness funcional",
+        "Progresiones para todos los niveles",
+        "Rutinas variadas con frecuencia",
+      ],
+      trainer: "Coach Shawn",
+      whatToExpect:
+        "Sesiones dirigidas por el entrenador con progresiones en cada ejercicio, basadas en movimiento funcional y circuitos HIIT. Variedad, motivación y tiempo de coaching porque el grupo es pequeño.",
+    },
+    {
+      name: "Entrenamiento personal",
+      slug: "personal-training",
+      description: "1 a 1 o grupos privados de 2 a 4 con Coach Shawn.",
+      detailedDescription:
+        "¿Objetivos concretos? Plan personalizado para ti—o entrena con amigos o familia en grupos privados de 2 a 4 para compartir responsabilidad y reducir el coste por persona.",
+      duration: "60 min",
+      difficulty: "Todos los niveles",
+      image: "",
+      benefits: [
+        "Individual o grupos privados (2–4)",
         "Plan personalizado",
         "Entrenos orientados a objetivos",
-        "Horario flexible",
         "Orientación nutricional incluida",
       ],
       trainer: "Coach Shawn",
       whatToExpect:
-        "Definimos tus objetivos, valoro tu nivel actual y creo un plan adaptado a ti.",
-    },
-    {
-      name: "Entrenamiento grupal",
-      slug: "group-training",
-      description: "Clases privadas para grupos de 2 a 4 personas.",
-      detailedDescription:
-        "Entrena con amigos o familia: más responsabilidad compartida y más diversión.",
-      duration: "60 min",
-      difficulty: "Todos los niveles",
-      image:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop&q=80",
-      benefits: [
-        "Entrenamiento privado en grupo",
-        "Responsabilidad compartida",
-        "Adaptado al grupo",
-        "Dinámico y motivador",
-      ],
-      trainer: "Coach Shawn",
-      whatToExpect:
-        "Definimos objetivos del grupo, valoro a cada participante y diseño un plan para todos.",
+        "Definimos objetivos (tuyos o del grupo), valoro el nivel actual y creo un plan adaptado. Misma calidad de coaching en solitario o con personas de confianza.",
     },
     {
       name: "Entrenamiento al aire libre",
@@ -307,11 +300,11 @@ export const spanishContent = {
   ],
   trainers: [
     {
-      name: "Shawn Jenkins",
-      role: "Coach y entrenador personal",
+      name: "Coach Shawn",
+      role: "Entrenador de gimnasio y personal",
       specialization: "Fitness funcional e HIIT en circuito",
       experience: "Más de 25 años de experiencia fitness",
-      bio: "Entrenador personal recién certificado, especializado en ayudar a personas de todas las edades y niveles. He entrenado HIIT, HYROX, CrossFit, calistenia, TRX, kettlebells, circuitos, running, kickboxing muay thai y yoga. Actualmente completo la certificación en nutrición.",
+      bio: "Soy entrenador personal y de gimnasio certificado, especializado en ayudar a personas de todas las edades y niveles. He entrenado HIIT, HYROX, CrossFit, calistenia, TRX, kettlebells, circuitos, running, kickboxing muay thai y yoga. Actualmente completo la certificación en nutrición.",
       image:
         "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80",
       certificationIssuers: [
@@ -429,7 +422,7 @@ export const spanishContent = {
     },
     freeConsultation: {
       title: "Consulta gratuita de 20 minutos",
-      description: "Válida solo para entrenamiento personal y grupal.",
+      description: "Válida para GUIRIFIT y entrenamiento personal.",
     },
   },
   pricingFaqs: [
@@ -440,7 +433,7 @@ export const spanishContent = {
     },
     {
       question:
-        "Si tengo entrenamiento personal o grupal, ¿incluye clases al aire libre?",
+        "Si tengo GUIRIFIT o entrenamiento personal, ¿incluye clases al aire libre?",
       answer: "No, son opciones separadas.",
     },
     {
@@ -449,12 +442,14 @@ export const spanishContent = {
     },
   ],
   pricingSectionCopy: {
+    guirifit: {
+      title: "GUIRIFIT",
+      subtitle: "Máx. 6 por clase • Entrenamiento funcional estilo HIIT",
+    },
     personalTraining: {
       title: "Entrenamiento personal",
-      subtitle: "Tarifa base €30/sesión • Descuentos por volumen hasta 18%",
-    },
-    groupTraining: {
-      title: "Entrenamiento grupal",
+      subtitle:
+        "1–4 personas • Tarifa base €30/sesión en individual • Descuentos por volumen hasta 18% • Mejores resultados juntos",
     },
     outdoor: {
       title: "Entrenamiento al aire libre (temporada)",
