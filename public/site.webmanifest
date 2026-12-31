@@ -1,0 +1,19 @@
+{
+  "name": "GUIRIFIT",
+  "short_name": "GUIRIFIT",
+  "icons": [
+    {
+      "src": "/guirifit-favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/guirifit-favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#292929",
+  "background_color": "#292929",
+  "display": "browser"
+}
