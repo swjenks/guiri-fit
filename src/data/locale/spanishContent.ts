@@ -304,7 +304,11 @@ export const spanishContent = {
       role: "Entrenador de gimnasio y personal",
       specialization: "Fitness funcional e HIIT en circuito",
       experience: "Más de 25 años de experiencia fitness",
-      bio: "Soy entrenador personal y de gimnasio certificado, especializado en ayudar a personas de todas las edades y niveles. He entrenado HIIT, HYROX, CrossFit, calistenia, TRX, kettlebells, circuitos, running, kickboxing muay thai y yoga. Actualmente completo la certificación en nutrición.",
+      bio: [
+        "Soy un entrenador que ayuda a personas de todas las edades y niveles a ganar fuerza, salud y confianza. Mi entrenamiento se basa en el fitness funcional y los circuitos estilo HIIT, y está marcado por años de CrossFit, calistenia, kettlebells, TRX, Muay Thai, running y yoga.",
+        "El fitness forma parte de mi vida desde hace más de 25 años, pero soy lo más alejado del típico \"gym bro\" que vas a conocer. La verdad es que soy un auténtico nerd. Cito películas constantemente, vuelvo a ver las tres de El Señor de los Anillos cada Navidad, juego a Dungeons & Dragons y tengo un humor afilado y sarcástico.",
+        "También creo que estar sano no significa renunciar a las tapas con amigos. Al fin y al cabo, ¡vivimos en España!",
+      ],
       image:
         "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80",
       certificationIssuers: [
@@ -344,37 +348,37 @@ export const spanishContent = {
       year: "1998",
       title: "Mis primeros pasos",
       description:
-        "Empecé cross y fuerza en el instituto y llevo obsesionado con el fitness desde entonces.",
+        "Empecé mi camino en el fitness corriendo cross y entrenando fuerza en el gimnasio del instituto. Era un chaval pequeño y al principio el material me intimidaba muchísimo, pero mi primer entrenador me enseñó lo básico y, sobra decirlo, me enamoré del entrenamiento.",
     },
     {
       year: "2002",
       title: "Subiendo el listón",
       description:
-        "Seguí aprendiendo sobre HIIT y técnica en levantamientos pesados para ganar fuerza.",
+        "Al salir del instituto me apunté a un gimnasio local. El ráquetbol pasó a ser mi cardio, pero en esa etapa me centré de verdad en el entrenamiento de fuerza, usando tanto máquinas como peso libre y aprendiendo las ventajas y desventajas de cada uno.",
     },
     {
       year: "2008",
       title: "Competición",
       description:
-        "Más enfoque en rendimiento y entrenamiento estructurado.",
+        "A medida que mi cuerpo crecía, quise seguir explorando nuevas formas de fitness y de competición. Empecé a entrenar Muay Thai: trabajo de paos, kickboxing cardio y sparring. Con los años, eso me llevó a mi primera experiencia como entrenador asistente en el gimnasio mientras terminaba la carrera.",
     },
     {
       year: "2013",
       title: "Vida de oficina",
       description:
-        "Equilibrar trabajo sedentario con entrenamiento constante.",
+        "Cuando terminé la universidad y empecé mi carrera en diseño UX, también se cerró mi etapa en el Muay Thai. Con mucho más tiempo en la oficina y delante de una pantalla, volví a orientar mi entrenamiento hacia algo más dinámico: escalada, yoga, kettlebells, TRX e incluso algo de entrenamiento en casa con el famoso Tony Horton y P90X.",
     },
     {
       year: "2022",
       title: "Volver a entrenar fuerte",
       description:
-        "Retomé el entrenamiento intenso con nuevas metas y métodos.",
+        "Como a mucha gente, la COVID lo cambió todo. Y cuando decidí mudarme al extranjero y viajar por el mundo, mi vida se transformó de verdad. Empecé a entrenar de 1 a 3 horas al día, 5 o 6 días por semana, en varios gimnasios de fitness funcional, HIIT y CrossFit en muchos países distintos. Fui reuniendo lo que funcionaba y lo que no en cada uno, y también aprendí qué hace de verdad a un buen entrenador.",
     },
     {
       year: "2026",
       title: "Pasión convertida en negocio",
       description:
-        "Coach certificado ayudando a personas de todos los niveles con fitness funcional, HIIT, calistenia y más, mientras termino la certificación en nutrición.",
+        "Durante mis viajes seguí trabajando en remoto como diseñador, pero cuando surgió la IA y empezó a dominar el sector tecnológico, lo tomé como la señal para salir por fin de esa industria y convertir mi pasión de toda la vida en mi nueva carrera. Completé mi formación en el European Personal Training Institute, obtuve varias certificaciones y he creado GUIRIFIT como una combinación de todas las formas de entrenamiento que he vivido. ¡Estoy deseando compartirlo contigo!",
     },
   ],
   paymentOptions: {

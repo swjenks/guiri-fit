@@ -493,7 +493,11 @@ export const trainers = [
     role: "Gym Coach & Personal Trainer",
     specialization: "Functional Fitness and HIIT-Style Circuit Training",
     experience: "25+ years of fitness experience",
-    bio: "I am a certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
+    bio: [
+      "I'm a coach who helps people of all ages and fitness levels get stronger, healthier, and more confident. My training is rooted in functional fitness and HIIT-style circuits, shaped by years of CrossFit, calisthenics, kettlebells, TRX, Muay Thai, running, and yoga.",
+      "Fitness has been part of my life for more than 25 years, but I'm the furthest thing from the stereotypical \"gym bro\" you'll ever meet. Truthfully, I'm a huge nerd. I quote movies constantly, rewatch all three Lord of the Rings films every Christmas, play Dungeons & Dragons, and have a sharp, sarcastic sense of humor.",
+      "I also believe that being healthy doesn't mean skipping tapas with friends. We live in Spain, after all!",
+    ],
     image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop&q=80",
     certificationIssuers: [
       {
@@ -530,32 +534,38 @@ export const history = [
   {
     year: "1998",
     title: "My humble beginnings",
-    description: "I started running Cross Country and Strength Training in High School, and have been obsessed with fitness ever since.",
+    description:
+      "I started my fitness journey running Cross Country and strength training in the gym at my high school. I was a small kid and was incredibly intimidated by the equipment at first, but my first coach showed me the basics, and needless to say, I fell in love with training.",
   },
   {
     year: "2002",
     title: "Upping my game",
-    description: "I continued to learn about fitness and started learning about HIIT and proper form for heavy lifting to build muscle and strength.",
+    description:
+      "As I exited high school, I joined a local gym. Racquetball became my cardio, but I spent this time really focusing on weight training, utilizing both machines and free weights and learning the pros and cons of each.",
   },
   {
     year: "2008",
     title: "Getting competitive",
-    description: "Introduced 24/7 access for Premium and Elite members, making fitness accessible around the clock.",
+    description:
+      "As my body grew, I wanted to continue exploring new forms of fitness and competition. So I began training in Muay Thai kickboxing, practicing padwork, cardio kickboxing, and sparring. Over the years, it led to my first experience as an assistant coach in the gym while I was finishing my degree in college.",
   },
   {
     year: "2013",
     title: "Life in an office",
-    description: "Reached 500 active members and expanded our trainer team to 20 certified professionals.",
+    description:
+      "As my time in college ended and my career in UX design began, my time with Muay Thai also came to a close. With much more of my time spent in an office and sitting behind a screen, I again shifted my training to be more dynamic: climbing, yoga, kettlebells, TRX, and even some home training with the famous Tony Horton and P90X.",
   },
   {
     year: "2022",
     title: "Learning to train hard again",
-    description: "Launched online class booking and virtual training options to adapt to changing needs.",
+    description:
+      "Like many people, COVID changed things. Once I decided to move abroad and travel the world, my life truly transformed. I started training 1–3 hours daily, 5–6 days per week, at several functional fitness, HIIT, and CrossFit gyms in many different countries. I gathered knowledge of the things that worked and the things that didn't work at each one, and I also learned what truly makes a good coach.",
   },
   {
     year: "2026",
     title: "Turning my passion into a business",
-    description: "I am a certified gym coach and personal trainer specialized in helping people of all ages and fitness levels achieve their goals. I have spent my entire life training in multiple forms of fitness, including HIIT, HYROX, CrossFit, Calisthenics, TRX, Kettlebells, Circuit Training, Distance Running, Muay Thai Kickboxing, and Yoga. I am also currently working towards my nutrition certification.",
+    description:
+      "During my travels I still worked remotely as a designer, but as AI emerged and began to dominate the tech industry, I took it as my sign to finally exit the industry and turn my lifelong passion into my new career. I completed my training with the European Personal Training Institute, gaining multiple certifications, and have created GUIRIFIT as a combination of all the forms of fitness training I've experienced in my life. I can't wait to share it with you!",
   },
 ];
 

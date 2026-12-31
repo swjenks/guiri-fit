@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+import shawn1 from "@assets/shawn-1.jpeg";
+import shawn2 from "@assets/shawn-2.JPG";
+import shawn3 from "@assets/shawn-3.jpeg";
+import shawn4 from "@assets/shawn-4.jpeg";
+
+interface Props {
+  alt: string;
+}
+
+const { alt } = Astro.props;
+
+const photos = [
+  {
+    src: shawn1,
+    width: 724,
+    height: 1086,
+    position: "center 16%",
+  },
+  {
+    src: shawn2,
+    width: 2324,
+    height: 3098,
+    position: "center 18%",
+  },
+  {
+    src: shawn3,
+    width: 695,
+    height: 748,
+    position: "42% 18%",
+  },
+  {
+    src: shawn4,
+    width: 724,
+    height: 981,
+    position: "center 36%",
+  },
+] as const;
+---
+
+<div
+  class="about-coach-photos card-static relative mx-auto max-w-md overflow-hidden lg:mx-0"
+  role="img"
+  aria-label={alt}
+>
+  {
+    photos.map((photo, index) => (
+      <div
+        class="about-coach-photo-slide"
+        style={`--about-photo-index: ${index}`}
+      >
+        <div class="about-coach-photo-motion">
+          <Image
+            src={photo.src}
+            alt=""
+            width={896}
+            height={Math.round((896 * photo.height) / photo.width)}
+            widths={[448, 672, 896]}
+            sizes="(min-width: 1024px) 28rem, min(28rem, calc(100vw - 2rem))"
+            class="h-full w-full object-cover"
+            style={`object-position: ${photo.position}`}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : undefined}
+          />
+        </div>
+      </div>
+    ))
+  }
+</div>

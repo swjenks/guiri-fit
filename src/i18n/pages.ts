@@ -41,14 +41,14 @@ const en = {
     specializedIn: "Specialized in",
     missionTitle: "My Mission",
     missionCallout:
-      "I believe that fitness isn't just about how much you can lift, how fast and far you can run, how flexible you are, or how well you eat. It's about what you want your quality of life to be.",
+      "We often measure fitness in numbers: what you weigh, how much you can lift, how fast you can run, and so on. I believe true fitness is about who you want to be, the quality of life you want to have, and having fun along the way.",
     missionParagraphs: [
-      "As we age, the risk of chronic conditions like heart disease and osteoporosis rises sharply, but regular physical activity is a powerful tool to mitigate these dangers. Cardiovascular health is significantly improved through aerobic exercise, which lowers blood pressure, reduces cholesterol, and decreases the risk of stroke and heart attack. Simultaneously, bone density naturally declines with age, particularly in post-menopausal women who can lose up to 2% of bone density yearly, making strength training critical to prevent fractures and osteoporosis.",
-      "Functional fitness training addresses these risks by combining aerobic exercise with muscle strengthening and balance work. This combination not only builds lean muscle mass and improves cardiovascular reserve but also enhances mobility and independence. By engaging in regular physical activity, older adults can slow the physiological effects of aging, reduce the risk of falls, and maintain the functional ability needed for daily living.",
-      "Ultimately, staying active is essential for healthy aging and longevity. Research shows that individuals who maintain high levels of physical activity have lower mortality rates and a reduced risk of developing chronic diseases. Whether through brisk walking, resistance training, or balance exercises like Tai Chi, consistent movement helps preserve muscle strength, bone health, and overall vitality, allowing you to live independently and actively for longer.",
+      "That said, the numbers still matter because they tell us something real: as we age, the risk of heart disease and other chronic conditions rises, and bone density naturally declines. Strength training helps protect against fractures and osteoporosis, and regular cardio supports blood pressure, cholesterol, and heart health.",
+      "I know it can be intimidating, and that we often think of the gym as a chore. But I'm here to show you that it can be fun. That is why I train people with functional fitness: cardio and strength together, with fresh workouts every day to break the monotony of a routine. The goal is lean muscle, better endurance, fewer falls, and the ability to keep doing everyday things with confidence.",
+      "Fitness also has to be something you want to come back to. If training is miserable, it rarely lasts. My mission is to help you get stronger and healthier in a way that feels engaging, so the work supports who you want to be and how you want to live.",
     ],
     missionBody:
-      "I provide expert guidance and a supportive environment that empowers everyone that trains with me to push their limits and achieve extraordinary results.",
+      "I coach with clear guidance and a supportive atmosphere, so you can train hard, enjoy the process, and build a quality of life that lasts.",
     valuesTitle: "My Values",
     values: [
       {
@@ -168,14 +168,14 @@ const es: PageCopy = {
     specializedIn: "Especializado en",
     missionTitle: "Mi misión",
     missionCallout:
-      "Creo que el fitness no va solo de cuánto levantas, qué tan rápido corres, tu flexibilidad o lo bien que comas. Va de la calidad de vida que quieres tener.",
+      "A menudo medimos el fitness con números: cuánto pesas, cuánto levantas, qué tan rápido corres, etc. Yo creo que el verdadero fitness va de quién quieres ser, la calidad de vida que quieres tener y de divertirte por el camino.",
     missionParagraphs: [
-      "Con la edad aumenta el riesgo de enfermedades crónicas como la cardiovascular y la osteoporosis, pero la actividad física regular es una herramienta muy eficaz para reducir esos riesgos. El ejercicio aeróbico mejora la salud cardiovascular, ayuda a controlar la presión y el colesterol y reduce el riesgo de ictus o infarto. Al mismo tiempo, la densidad ósea disminuye con la edad — especialmente en mujeres posmenopáusicas, que pueden perder hasta un 2 % al año —, por lo que el entrenamiento de fuerza es clave para prevenir fracturas y osteoporosis.",
-      "El entrenamiento funcional aborda estos riesgos combinando trabajo aeróbico, fuerza y equilibrio. Esa mezcla aumenta la masa muscular magra, mejora la reserva cardiovascular y favorece movilidad e independencia. Mantenerse activo ayuda a frenar los efectos fisiológicos del envejecimiento, reducir caídas y conservar la capacidad funcional para la vida diaria.",
-      "En definitiva, moverse con regularidad es esencial para envejecer bien y vivir más años con salud. Los estudios muestran que quienes mantienen alta actividad física tienen menor mortalidad y menos enfermedades crónicas. Ya sea caminando, entrenando fuerza o practicando equilibrio, la constancia cuida músculos, huesos y vitalidad para seguir siendo autónomo y activo.",
+      "Dicho esto, los números siguen importando porque nos dicen algo real: con la edad aumenta el riesgo de enfermedades cardíacas y otras afecciones crónicas, y la densidad ósea disminuye de forma natural. El entrenamiento de fuerza ayuda a proteger frente a fracturas y osteoporosis, y el cardio regular favorece la presión arterial, el colesterol y la salud del corazón.",
+      "Sé que puede intimidar, y que a menudo vemos el gimnasio como una obligación. Pero estoy aquí para demostrarte que puede ser divertido. Por eso entreno a la gente con fitness funcional: cardio y fuerza juntos, con entrenamientos nuevos cada día para romper la monotonía de la rutina. El objetivo es ganar masa muscular magra, mejorar la resistencia, reducir caídas y poder seguir haciendo las cosas del día a día con confianza.",
+      "El fitness también tiene que ser algo a lo que quieras volver. Si entrenar es un sufrimiento, rara vez dura. Mi misión es ayudarte a ponerte más fuerte y más sano de una forma que resulte atractiva, para que el trabajo apoye a quien quieres ser y cómo quieres vivir.",
     ],
     missionBody:
-      "Ofrezco orientación experta y un entorno de apoyo para que quien entrena conmigo supere sus límites y logre resultados extraordinarios.",
+      "Entreno con una guía clara y un ambiente de apoyo, para que puedas entrenar duro, disfrutar el proceso y construir una calidad de vida que dure.",
     valuesTitle: "Mis valores",
     values: [
       {

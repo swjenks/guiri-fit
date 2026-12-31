@@ -76,6 +76,80 @@
   aspect-ratio: 4 / 5;
 }
 
+.about-coach-photos {
+  --about-photo-cycle: 28s;
+  --about-photo-count: 4;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-bg-primary);
+}
+
+.about-coach-photo-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: about-coach-photo-fade var(--about-photo-cycle) linear infinite;
+  animation-delay: calc(
+    var(--about-photo-index) * var(--about-photo-cycle) / var(--about-photo-count)
+  );
+  will-change: opacity;
+}
+
+.about-coach-photo-motion {
+  height: 100%;
+  width: 100%;
+  transform: scale(1.03);
+  animation: about-coach-photo-ken-burns 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.about-coach-photo-slide:first-child {
+  animation-name: about-coach-photo-fade-first;
+}
+
+.about-coach-photo-slide:nth-child(even) .about-coach-photo-motion {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes about-coach-photo-fade {
+  0% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes about-coach-photo-fade-first {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes about-coach-photo-ken-burns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+
 @layer components {
   @media (prefers-reduced-motion: reduce) {
     :where(
@@ -330,6 +404,21 @@ h6 {
   }
 
   .hero-bg-slide-motion {
+    animation: none;
+    transform: none;
+  }
+
+  .about-coach-photo-slide,
+  .about-coach-photo-slide:first-child {
+    animation: none;
+    opacity: 0;
+  }
+
+  .about-coach-photo-slide:first-child {
+    opacity: 1;
+  }
+
+  .about-coach-photo-motion {
     animation: none;
     transform: none;
   }
