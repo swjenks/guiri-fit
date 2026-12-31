@@ -89,7 +89,20 @@ const footerLegalLinks = [
                   class={`${info.icon} text-primary text-xl shrink-0 leading-none`}
                   aria-hidden="true"
                 />
-                {info.link ? (
+                {info.locations && info.locations.length > 0 ? (
+                  <address class="not-italic min-w-0 leading-normal space-y-3">
+                    {info.locations.map((location) => (
+                      <span class="block">
+                        <span class="block text-text-secondary text-sm font-medium">
+                          {location.heading}
+                        </span>
+                        {location.lines.map((line) => (
+                          <span class="block">{line}</span>
+                        ))}
+                      </span>
+                    ))}
+                  </address>
+                ) : info.link ? (
                   <a
                     href={info.link}
                     class="min-w-0 hover:text-primary transition-colors leading-normal"

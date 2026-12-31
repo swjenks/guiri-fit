@@ -33,7 +33,9 @@ const SECTION_SIZE = 11;
 const TITLE_SIZE = 14;
 const LINE_GAP = 4;
 const FIELD_GAP = 10;
-const SIGN_HEIGHT = 84;
+/** Tall enough for Apple Pencil; kept compact so intake fits two pages. */
+const SIGN_HEIGHT = 68;
+const SIGN_FIELD_GAP = 6;
 const MULTILINE_MIN_HEIGHT = 72;
 const INK = rgb(0.08, 0.08, 0.08);
 const INK_MUTED = rgb(0.35, 0.35, 0.35);
@@ -299,7 +301,7 @@ function drawTextRow2(
 }
 
 function drawSignatureBox(state: LayoutState, label: string): void {
-  const blockHeight = BODY_SIZE + LINE_GAP + SIGN_HEIGHT + FIELD_GAP;
+  const blockHeight = BODY_SIZE + LINE_GAP + SIGN_HEIGHT + SIGN_FIELD_GAP;
   ensureSpace(state, blockHeight);
 
   state.page.drawText(label, {
@@ -321,7 +323,7 @@ function drawSignatureBox(state: LayoutState, label: string): void {
     borderWidth: 1,
     color: rgb(1, 1, 1),
   });
-  state.y = boxY - FIELD_GAP;
+  state.y = boxY - SIGN_FIELD_GAP;
 }
 
 function renderField(
@@ -354,7 +356,7 @@ function renderField(
       state.fonts.body,
       INK_MUTED,
     );
-    state.y -= 4;
+    state.y -= 2;
     return;
   }
 
@@ -470,8 +472,8 @@ async function buildFormPdf(
     renderField(state, slug, field, t, locale);
   }
 
-  state.y -= 16;
-  ensureSpace(state, SIGN_HEIGHT * 2 + 70);
+  state.y -= 8;
+  ensureSpace(state, SIGN_HEIGHT * 2 + 52);
 
   state.page.drawText(form.signatureBlock.dateLabel, {
     x: MARGIN,
@@ -487,7 +489,7 @@ async function buildFormPdf(
     width: 140,
     height: 22,
   });
-  state.y -= 32;
+  state.y -= 26;
 
   drawSignatureBox(state, form.signatureBlock.clientLabel);
   drawSignatureBox(state, form.signatureBlock.trainerLabel);

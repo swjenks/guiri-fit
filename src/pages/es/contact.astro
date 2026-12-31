@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import ContactForm from "../../components/ContactForm.astro";
 import ScheduleSeasonInit from "../../components/ScheduleSeasonInit.astro";
@@ -8,9 +7,7 @@ import type { Locale } from "../../i18n/config";
 import { localizedPath } from "../../i18n/paths";
 import { getSiteContent } from "../../data/getSiteContent";
 import { getContactHoursLines } from "../../utils/contactHours";
-import MapImage from "@assets/photo-1517487881594-2787fef5ebf7.jpg";
-
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = (Astro.currentLocale ?? "es") as Locale;
 const { siteData, contactInfo, pages } = getSiteContent(locale);
 const copy = pages.contact;
 const hoursHref = localizedPath(locale, "/hours");
@@ -51,14 +48,33 @@ const summerWinterContactHours = getContactHoursLines("summer-winter", locale);
                   <div class="bg-primary p-4 rounded-lg shrink-0">
                     <i class={`${info.icon} text-2xl text-bg-primary`} />
                   </div>
-                  <div>
+                  <div class="min-w-0 flex-1">
                     <h3 class="text-xl font-semibold text-text-primary mb-2">
                       {info.title}
                     </h3>
-                    {Array.isArray(info.content) ? (
-                      info.content.map((line) => (
-                        <p class="text-text-tertiary leading-relaxed">{line}</p>
-                      ))
+                    {info.locations && info.locations.length > 0 ? (
+                      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+                        {info.locations.map((location) => (
+                          <address class="not-italic min-w-0 text-base">
+                            <p class="text-lg font-semibold text-text-primary mb-2">
+                              {location.heading}
+                            </p>
+                            {location.lines.map((line) => (
+                              <p class="text-text-secondary leading-relaxed">
+                                {line}
+                              </p>
+                            ))}
+                            <a
+                              href={location.mapsUrl}
+                              class="mt-3 inline-block text-primary hover:text-primary-hover font-medium underline underline-offset-2"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {copy.openInMaps}
+                            </a>
+                          </address>
+                        ))}
+                      </div>
                     ) : info.link ? (
                       <a
                         href={info.link}
@@ -82,28 +98,19 @@ const summerWinterContactHours = getContactHoursLines("summer-winter", locale);
               </div>
               <div class="min-w-0 flex-1">
                 <h3 class="text-xl font-semibold text-text-primary mb-2">
-                  {copy.hoursTitle}
+                  {copy.availabilityTitle}
                 </h3>
                 <div
                   class="contact-hours-season space-y-1"
                   data-season="spring-fall"
                 >
                   {
-                    springFallContactHours.map((line, index) => (
-                      <p
-                        class:list={[
-                          "leading-relaxed",
-                          index === 0
-                            ? "text-text-secondary font-medium"
-                            : "text-text-tertiary",
-                        ]}
-                      >
-                        {line}
-                      </p>
+                    springFallContactHours.map((line) => (
+                      <p class="text-text-tertiary leading-relaxed">{line}</p>
                     ))
                   }
                   <p class="text-text-tertiary leading-relaxed">
-                    {copy.hoursCetLine}{" "}
+                    {copy.availabilityCetLine}{" "}
                     <a
                       href={hoursHref}
                       class="text-primary hover:text-primary-hover underline underline-offset-2"
@@ -118,21 +125,12 @@ const summerWinterContactHours = getContactHoursLines("summer-winter", locale);
                   data-season="summer-winter"
                 >
                   {
-                    summerWinterContactHours.map((line, index) => (
-                      <p
-                        class:list={[
-                          "leading-relaxed",
-                          index === 0
-                            ? "text-text-secondary font-medium"
-                            : "text-text-tertiary",
-                        ]}
-                      >
-                        {line}
-                      </p>
+                    summerWinterContactHours.map((line) => (
+                      <p class="text-text-tertiary leading-relaxed">{line}</p>
                     ))
                   }
                   <p class="text-text-tertiary leading-relaxed">
-                    {copy.hoursCetLine}{" "}
+                    {copy.availabilityCetLine}{" "}
                     <a
                       href={hoursHref}
                       class="text-primary hover:text-primary-hover underline underline-offset-2"
@@ -237,38 +235,4 @@ const summerWinterContactHours = getContactHoursLines("summer-winter", locale);
     </div>
   </section>
 
-  <!-- Map Section (Placeholder) -->
-  <section class="py-20 bg-bg-secondary">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-bold text-text-primary mb-12 text-center">
-        Find Us
-      </h2>
-      <div
-        class="card-static max-w-5xl mx-auto p-8"
-      >
-        <div
-          class="aspect-video bg-bg-tertiary rounded-lg flex items-center justify-center overflow-hidden relative"
-        >
-          <Image
-            src={MapImage}
-            alt="Gym location map"
-            width={1200}
-            height={600}
-            class="w-full h-full object-cover opacity-50"
-            loading="lazy"
-          />
-          <div
-            class="absolute inset-0 flex items-center justify-center text-center p-4"
-          >
-            <div>
-              <i class="ri-map-pin-line text-5xl text-primary mb-4"></i>
-              <p class="text-text-secondary text-lg">
-                Map integration can be added here (Google Maps, etc.)
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </Layout>

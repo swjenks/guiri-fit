@@ -124,6 +124,10 @@ export function buildIntakeFormFields(locale: "en" | "es"): PrintFormField[] {
       },
       {
         kind: "paragraph",
+        text: "Reserva de clases (sesiones grupales). Entiendo que las sesiones grupales de GUIRIFIT tienen plazas limitadas. Puedo inscribirme en una clase en cualquier momento antes de su hora de inicio. Si necesito cancelar, me comprometo a hacerlo al menos una (1) hora antes del inicio programado. Si cancelo en la hora previa al inicio, no asisto o cancelo una vez iniciada la clase, esa sesión podrá contarse como utilizada en mi sesión suelta, pack o plan mensual, según corresponda. Me comprometo a reservar solo cuando tenga intención de asistir, para que las plazas estén disponibles para otros socios.",
+      },
+      {
+        kind: "paragraph",
         text: "En la medida permitida por la ley aplicable, asumo voluntariamente los riesgos inherentes al entrenamiento y libero al entrenador de responsabilidad derivada de negligencia leve en la prestación del servicio, excepto donde la ley no permita excluirla (incluida negligencia grave o derechos irrenunciables del consumidor).",
       },
       {
@@ -190,6 +194,10 @@ export function buildIntakeFormFields(locale: "en" | "es"): PrintFormField[] {
     {
       kind: "paragraph",
       text: "I agree to follow instructions, use equipment properly, and stop activity if I feel unwell. I understand my trainer is not a physician.",
+    },
+    {
+      kind: "paragraph",
+      text: "Class reservations (group sessions). I understand that GUIRIFIT group sessions have limited spaces. I may register for a class at any time before it is scheduled to start. If I need to cancel, I agree to cancel at least one (1) hour before the scheduled start time. If I cancel within one hour of the start time, do not attend, or cancel after the class has begun, that session may still be counted as used under my drop-in, pack, or monthly plan, as applicable. I agree to book only when I intend to attend, so that places are available for other members who wish to train.",
     },
     {
       kind: "paragraph",

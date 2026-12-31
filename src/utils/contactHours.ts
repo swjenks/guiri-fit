@@ -1,25 +1,17 @@
 import { fullSchedule, outdoorFullSchedule } from "@data/siteData";
 import type { Locale } from "../i18n/config";
-import {
-  getScheduleSeasonCopy,
-  getScheduleUi,
-  getCalendarDayLabels,
-  translateScheduleClass,
-} from "../i18n/schedule";
+import { getScheduleUi, getCalendarDayLabels } from "../i18n/schedule";
 import type { ScheduleSeasonKind } from "./scheduleSeason";
+import {
+  formatMinutes,
+  getCalendarRange,
+  type FullWeekSchedule,
+} from "./classSchedule";
 
-type DaySchedule = typeof fullSchedule.monday;
-
-function formatSlotLine(slots: DaySchedule, locale: Locale): string {
-  return slots
-    .map((slot) => {
-      const classLabel = translateScheduleClass(locale, slot.class);
-      if (slot.class === "Open Availability") {
-        return slot.time;
-      }
-      return `${slot.time} (${classLabel})`;
-    })
-    .join(" · ");
+function formatDayWindow(full: FullWeekSchedule, days: (keyof FullWeekSchedule)[]) {
+  const daySchedules = days.map((key) => full[key]);
+  const range = getCalendarRange(daySchedules);
+  return `${formatMinutes(range.start)}–${formatMinutes(range.end)}`;
 }
 
 export function getContactHoursLines(
@@ -28,24 +20,27 @@ export function getContactHoursLines(
 ): string[] {
   const schedule =
     season === "spring-fall" ? outdoorFullSchedule : fullSchedule;
-  const seasonCopy = getScheduleSeasonCopy(locale);
   const dayLabels = getCalendarDayLabels(locale);
   const scheduleUi = getScheduleUi(locale);
 
-  const seasonBlock =
-    season === "spring-fall" ? seasonCopy.springFall : seasonCopy.summerWinter;
+  const weekdayWindow = formatDayWindow(schedule, [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+  ]);
 
-  const weekdayLine = `${dayLabels[0]}–${dayLabels[4]}: ${formatSlotLine(schedule.monday, locale)}`;
-  const saturdayLine =
+  const saturdayWindow =
     schedule.saturday.length > 0
-      ? `${dayLabels[5]}: ${formatSlotLine(schedule.saturday, locale)}`
-      : `${dayLabels[5]}: ${scheduleUi.noTraining}`;
+      ? formatDayWindow(schedule, ["saturday"])
+      : null;
+
+  const weekdayLine = `${dayLabels[0]}–${dayLabels[4]}: ${weekdayWindow}`;
+  const saturdayLine = saturdayWindow
+    ? `${dayLabels[5]}: ${saturdayWindow}`
+    : `${dayLabels[5]}: ${scheduleUi.noTraining}`;
   const sundayLine = `${dayLabels[6]}: ${scheduleUi.noTraining}`;
 
-  return [
-    `${seasonBlock.title} (${seasonBlock.description})`,
-    weekdayLine,
-    saturdayLine,
-    sundayLine,
-  ];
+  return [weekdayLine, saturdayLine, sundayLine];
 }

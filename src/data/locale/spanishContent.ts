@@ -6,7 +6,7 @@ export const spanishContent = {
     ...enSiteData,
     tagline: "Ponte en forma, hazte fuerte, hazte GUIRIFIT",
     description:
-      "Entrenamiento personal y grupal de fitness funcional para todos los niveles en Granada",
+      "Fitness funcional en grupos reducidos y entrenamiento personal para todas las edades y capacidades en Granada",
   },
   navigation: [
     { name: "Sobre mí", href: "/about" },
@@ -40,7 +40,7 @@ export const spanishContent = {
     {
       title: "GUIRIFIT",
       description:
-        "Entrena con otros socios en sesiones funcionales estilo HIIT con Coach Shawn. Las clases no superan 6 personas para poder atender bien a cada participante.",
+        "Entrenamiento funcional en estudio con Coach Shawn. Grupos de hasta seis para supervisar técnica, progresión y ritmo en cada persona.",
       image: "",
     },
     {
@@ -52,7 +52,7 @@ export const spanishContent = {
     {
       title: "Entrenamiento al aire libre",
       description:
-        "Entrena con otros miembros de GUIRIFIT, conoce gente nueva y motivaos mutuamente.",
+        "Únete a un grupo de hasta diez socios en primavera y otoño en un parque local de calistenia: entrenamiento tipo HIIT y vitamina D.",
       image: "",
     },
     {
@@ -64,13 +64,13 @@ export const spanishContent = {
     {
       title: "Apoyo nutricional",
       description:
-        "Planes de nutrición personalizados que complementan tu entrenamiento.",
+        "Consigue un plan de nutrición personalizado que complemente tu entrenamiento y mejore tu rendimiento.",
       image: "",
     },
     {
       title: "Comunidad",
       description:
-        "Únete a una comunidad de expats, guiris y aficionados al fitness local.",
+        "Únete a una comunidad de apoyo de guiris y locales apasionados del fitness y ayudaos a alcanzar vuestras metas.",
       image: "",
     },
   ],
@@ -81,7 +81,7 @@ export const spanishContent = {
       description:
         "Entrenamiento funcional y HIIT en grupos reducidos con Coach Shawn (máx. 6).",
       detailedDescription:
-        "Entrena con otros socios en sesiones funcionales estilo HIIT con Coach Shawn. Las clases no superan 6 personas para poder atender bien a cada participante.",
+        "Entrenamiento funcional en estudio con Coach Shawn. Grupos de hasta seis para supervisar técnica, progresión y ritmo en cada persona.",
       duration: "60 min",
       difficulty: "Todos los niveles",
       image: "",
@@ -93,7 +93,7 @@ export const spanishContent = {
       ],
       trainer: "Coach Shawn",
       whatToExpect:
-        "Sesiones dirigidas por el entrenador con progresiones en cada ejercicio, basadas en movimiento funcional y circuitos HIIT. Variedad, motivación y tiempo de coaching porque el grupo es pequeño.",
+        "Sesiones en estudio con progresiones en cada ejercicio, movimiento funcional y circuitos HIIT. El tope de seis personas mantiene el grupo manejable para corregir y acompañar a todos.",
     },
     {
       name: "Entrenamiento personal",
@@ -118,7 +118,7 @@ export const spanishContent = {
       name: "Entrenamiento al aire libre",
       slug: "outdoor-training",
       description:
-        "Entrenamiento grupal de temporada en un parque de calistenia local.",
+        "Entrenamiento grupal de temporada (hasta 10) en un parque de calistenia local.",
       detailedDescription:
         "Sesiones al aire libre con la comunidad GUIRIFIT: nuevos amigos, motivación y vitamina D.",
       duration: "60 min",
@@ -160,7 +160,7 @@ export const spanishContent = {
       name: "Apoyo nutricional",
       slug: "nutrition-support",
       description:
-        "Planes de nutrición personalizados para complementar tu entrenamiento.",
+        "Consigue un plan de nutrición personalizado que complemente tu entrenamiento y mejore tu rendimiento.",
       detailedDescription:
         "La salud va más allá del gimnasio. Te ayudo con un plan sostenible y realista según tus objetivos.",
       duration: "60 min",
@@ -181,7 +181,7 @@ export const spanishContent = {
       name: "Comunidad",
       slug: "community",
       description:
-        "Comunidad de expats, guiris y aficionados al fitness en Granada.",
+        "Únete a una comunidad de apoyo de guiris y locales apasionados del fitness y ayudaos a alcanzar vuestras metas.",
       detailedDescription:
         "Creo en una comunidad fuerte, sin egos, donde el apoyo mutuo es clave para salud y felicidad.",
       duration: "Para siempre",

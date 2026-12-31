@@ -24,7 +24,7 @@
 
 /** Expandable FAQ / disclosure rows — accent border on hover (no bg lift). */
 @utility card-disclosure {
-  @apply card-bordered bg-bg-primary interactive-motion interactive-border-hover focus-within:border-border-accent;
+  @apply card-bordered bg-bg-primary interactive-motion interactive-border-hover;
 }
 
 /** Default card hover: accent border + lift (scale + shadow). */
@@ -790,7 +790,15 @@ html[data-outdoor-schedule="inactive"]
 }
 
 .schedule-event--brand {
-  @apply bg-border-primary/35 text-text-primary;
+  @apply border border-primary/50 bg-primary/20 text-text-primary;
+}
+
+.schedule-event--outdoor {
+  @apply border border-border-accent/55 bg-border-accent/20 text-text-primary;
+}
+
+.schedule-event--future {
+  @apply border border-dashed border-primary/35 bg-primary/8 text-text-secondary;
 }
 
 .schedule-event--open {

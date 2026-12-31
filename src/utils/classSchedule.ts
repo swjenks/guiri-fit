@@ -50,11 +50,26 @@ export function toCalendarDays(
   }));
 }
 
+function parse24HourClock(clock: string): number | null {
+  const trimmed = clock.trim();
+  const match = /^(\d{1,2}):(\d{2})$/.exec(trimmed);
+  if (!match) return null;
+  const hour = parseInt(match[1], 10);
+  const minute = parseInt(match[2], 10);
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+  return hour * 60 + minute;
+}
+
 function parseTimeLabel(time: string): number {
   const dashIndex = time.search(/[–-]/);
   const startRaw =
     dashIndex === -1 ? time.trim() : time.slice(0, dashIndex).trim();
   const afterDash = dashIndex === -1 ? "" : time.slice(dashIndex + 1).trim();
+
+  if (!/\s(AM|PM)/i.test(time)) {
+    const as24 = parse24HourClock(startRaw);
+    if (as24 !== null) return as24;
+  }
 
   let label = startRaw;
   if (!/\s(AM|PM)$/i.test(label)) {
@@ -108,6 +123,11 @@ export function findSlotsForTime(
 }
 
 function parseClock(clock: string, rangeHint: string): number {
+  if (!/\s(AM|PM)/i.test(rangeHint)) {
+    const as24 = parse24HourClock(clock);
+    if (as24 !== null) return as24;
+  }
+
   let label = clock.trim();
   if (!/\s(AM|PM)$/i.test(label)) {
     const endPeriod = rangeHint.match(/\s(AM|PM)$/i)?.[1];

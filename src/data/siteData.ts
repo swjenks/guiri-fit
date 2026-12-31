@@ -8,7 +8,8 @@ export const siteData = {
   /** Internal schedule slot `class` value (display label is localized via i18n/schedule). */
   scheduleBrandClass: "GuiriFit",
   tagline: "Get healthy get strong get GUIRIFIT",
-  description: "Functional Fitness based personal and group training for abilities and skill levels in Granada",
+  description:
+    "Small-group functional fitness and personal training for all ages and abilities in Granada",
   address: "Granada, Spain",
   phone: "+34 746 055 787",
   email: "info@guirifit.com",
@@ -73,7 +74,7 @@ export const features: FeatureCard[] = [
   {
     title: "GUIRIFIT",
     description:
-      "Join other members in HIIT-style functional training with Coach Shawn. These classes do not exceed 6 people at a time to ensure proper attention to each participant.",
+      "In-studio functional training with Coach Shawn. Groups are capped at six so form, progression, and pacing is properly monitored for each person.",
     image: featureImagesInOrder[0],
     serviceSlug: "guirifit",
   },
@@ -87,7 +88,7 @@ export const features: FeatureCard[] = [
   {
     title: "Outdoor Training",
     description:
-      "Train with other GUIRIFIT members, make new friends, and motivate each other to achieve your goals.",
+      "Join a group of up to ten members during the spring and fall at a local calisthenics park for HIIT-style training and some vitamin D.",
     image: featureImagesInOrder[2],
     serviceSlug: "outdoor-training",
   },
@@ -101,14 +102,14 @@ export const features: FeatureCard[] = [
   {
     title: "Nutrition Support",
     description:
-      "Get personalized nutrition plans to complement your workouts and help you achieve your goals.",
+      "Get a personalized nutrition plan to complement your workouts and improve your performance.",
     image: featureImagesInOrder[4],
     serviceSlug: "nutrition-support",
   },
   {
     title: "Community",
     description:
-      "Join a supportive community of fellow expats, guiris, and local fitness enthusiasts.",
+      "Join a supportive community of fellow guiris and local fitness enthusiasts and help each other hit your goals.",
     image: featureImagesInOrder[5],
     serviceSlug: "community",
   },
@@ -120,7 +121,7 @@ export const classes = [
     slug: "guirifit",
     description: "Small-group HIIT and functional training with Coach Shawn (max 6).",
     detailedDescription:
-      "Join other members in HIIT-style functional training with Coach Shawn. These classes do not exceed 6 people at a time to ensure proper attention to each participant.",
+      "In-studio functional training with Coach Shawn. Groups are capped at six so form, progression, and pacing is properly monitored for each person.",
     duration: "60 min",
     difficulty: "All Levels",
     image: serviceImageBySlug.guirifit,
@@ -132,7 +133,7 @@ export const classes = [
     ],
     trainer: "Coach Shawn",
     whatToExpect:
-      "Coach-led sessions with progressions for every exercise, built around functional movement and HIIT-style circuits. Expect variety, accountability, and enough coaching time because class sizes stay small.",
+      "Coach-led studio sessions with progressions for every exercise, built around functional movement and HIIT-style circuits. The six-person cap keeps the room coachable so you are not lost in the crowd.",
   },
   {
     name: "Personal Training",
@@ -156,7 +157,7 @@ export const classes = [
   {
     name: "Outdoor Training",
     slug: "outdoor-training",
-    description: "Seasonal larger group training in a local Calisthenics park.",
+    description: "Seasonal group training (up to 10) in a local calisthenics park.",
     detailedDescription: "Seasonal outdoor training in a local Calisthenics park with other GUIRIFIT members, make new friends, motivate each other, and get some vitamin D while doing it.",
     duration: "60 min",
     difficulty: "All Levels",
@@ -180,7 +181,7 @@ export const classes = [
   {
     name: "Nutrition Support",
     slug: "nutrition-support",
-    description: "Personalized nutrition plans to complement your workouts and help you achieve your goals.",
+    description: "Get a personalized nutrition plan to complement your workouts and improve your performance.",
     detailedDescription: "Getting healthy is a lot more than just working out. Whether you're looking to lose weight, gain muscle, or improve your overall health, I'll help you create a personalized nutrition plan tailored to you that is sustainable and realistic.",
     duration: "60 min",
     difficulty: "All Levels",
@@ -192,7 +193,8 @@ export const classes = [
   {
     name: "Community",
     slug: "community",
-    description: "Join a supportive community of fellow expats, guiris, and local fitness enthusiasts.",
+    description:
+      "Join a supportive community of fellow guiris and local fitness enthusiasts and help each other hit your goals.",
     detailedDescription: "Many gyms and fitness studios are focused only on the physical aspect of fitness, but I believe that a strong community with motivation from your peers, and no egos is the key to health and happiness. I want to create a community of people who are supportive of each other and who are committed to living a healthy and fit lifestyle.",
     duration: "Lifetime",
     difficulty: "All Levels",
@@ -327,7 +329,11 @@ export const faqs = [
 
 function scheduleSlot(
   time: string,
-  className: "GuiriFit" | "Open Availability" | "Outdoor Training",
+  className:
+    | "GuiriFit"
+    | "Open Availability"
+    | "Outdoor Training"
+    | "Future GUIRIFIT Availability",
 ) {
   return {
     time,
@@ -335,17 +341,40 @@ function scheduleSlot(
   };
 }
 
-/** Summer & Winter (studio) — Mon–Fri */
-const summerWinterWeekdays = [
-  scheduleSlot("08:00–13:00", "Open Availability"),
-  scheduleSlot("16:00–20:00", "Open Availability"),
-];
-
 const saturdayOpenAvailability = [
   scheduleSlot("10:00–14:00", "Open Availability"),
 ];
 
-export const classSchedule = summerWinterWeekdays;
+/** Summer & Winter (studio) — GUIRIFIT classes + future slots vary by day */
+const summerWinterMondayWednesday = [
+  scheduleSlot("08:00–12:00", "Open Availability"),
+  scheduleSlot("12:00–13:00", "GuiriFit"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("16:00–20:00", "Open Availability"),
+];
+
+const summerWinterTuesdayThursday = [
+  scheduleSlot("08:00–12:00", "Open Availability"),
+  scheduleSlot("12:00–13:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("16:00–20:00", "Open Availability"),
+];
+
+const summerWinterFriday = [
+  scheduleSlot("08:00–11:00", "Open Availability"),
+  scheduleSlot("11:00–12:00", "GuiriFit"),
+  scheduleSlot("12:00–13:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("16:00–20:00", "Open Availability"),
+];
+
+export const classSchedule = summerWinterMondayWednesday;
 
 export const successStories = [
   {
@@ -389,17 +418,59 @@ function buildWeekSchedule(weekdaySlots: ReturnType<typeof scheduleSlot>[]) {
   };
 }
 
-export const fullSchedule = buildWeekSchedule(summerWinterWeekdays);
+export const fullSchedule = {
+  monday: summerWinterMondayWednesday,
+  tuesday: summerWinterTuesdayThursday,
+  wednesday: summerWinterMondayWednesday,
+  thursday: summerWinterTuesdayThursday,
+  friday: summerWinterFriday,
+  saturday: saturdayOpenAvailability,
+  sunday: [],
+};
 
-/** Spring & Fall (outdoor season) — Mon–Fri */
-const springFallWeekdays = [
-  scheduleSlot("08:00–10:30", "Open Availability"),
+/** Spring & Fall — same GUIRIFIT / future pattern as studio + outdoor 11–12 & 16–17 */
+const springFallMondayWednesday = [
+  scheduleSlot("08:00–11:00", "Open Availability"),
   scheduleSlot("11:00–12:00", "Outdoor Training"),
+  scheduleSlot("12:00–13:00", "GuiriFit"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
   scheduleSlot("16:00–17:00", "Outdoor Training"),
-  scheduleSlot("17:30–20:00", "Open Availability"),
+  scheduleSlot("17:00–20:00", "Open Availability"),
 ];
 
-export const outdoorFullSchedule = buildWeekSchedule(springFallWeekdays);
+const springFallTuesdayThursday = [
+  scheduleSlot("08:00–11:00", "Open Availability"),
+  scheduleSlot("11:00–12:00", "Outdoor Training"),
+  scheduleSlot("12:00–13:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("16:00–17:00", "Outdoor Training"),
+  scheduleSlot("17:00–20:00", "Open Availability"),
+];
+
+const springFallFriday = [
+  scheduleSlot("08:00–11:00", "Open Availability"),
+  scheduleSlot("11:00–12:00", "Outdoor Training"),
+  scheduleSlot("12:00–13:00", "GuiriFit"),
+  scheduleSlot("13:00–14:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("14:00–15:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
+  scheduleSlot("16:00–17:00", "Outdoor Training"),
+  scheduleSlot("17:00–20:00", "Open Availability"),
+];
+
+export const outdoorFullSchedule = {
+  monday: springFallMondayWednesday,
+  tuesday: springFallTuesdayThursday,
+  wednesday: springFallMondayWednesday,
+  thursday: springFallTuesdayThursday,
+  friday: springFallFriday,
+  saturday: saturdayOpenAvailability,
+  sunday: [],
+};
 
 export type CertificationLogoKey = "epti" | "crossfit" | "nasm";
 
@@ -642,9 +713,9 @@ export const personalTrainingPackages = {
         {
           package: "3×/week Monthly",
           sessionsPerMonth: 12,
-          effectivePerSession: "€18.50",
-          discount: "16%",
-          total: "€222",
+          effectivePerSession: "€18.00",
+          discount: "18%",
+          total: "€216",
         },
       ],
     },
@@ -745,44 +816,51 @@ export const personalTrainingPackages = {
   ] satisfies PersonalTrainingPricingTable[],
 };
 
-/** Drop-in €11 — discounts vs €11.00/session. */
+/** Drop-in €12 — discounts vs €12.00/session. */
 export const guirifitTrainingPackages = {
   footnote:
-    "*Monthly = 4-week blocks. 4-pack expiry: 60 days.",
+    "*Monthly = 4-week blocks. 5-pack expiry: 60 days.",
   rows: [
     {
       package: "Drop-in",
       sessionsPerMonth: 1,
-      effectivePerSession: "€11.00",
+      effectivePerSession: "€12.00",
       discount: "—",
-      total: "€11",
+      total: "€12",
     },
     {
-      package: "4-Pack",
-      sessionsPerMonth: 4,
+      package: "5-Pack",
+      sessionsPerMonth: 5,
       effectivePerSession: "€10.00",
-      discount: "9%",
-      total: "€40",
+      discount: "17%",
+      total: "€50",
+    },
+    {
+      package: "10-Pack",
+      sessionsPerMonth: 10,
+      effectivePerSession: "€9.50",
+      discount: "21%",
+      total: "€95",
     },
     {
       package: "2×/week Monthly",
       sessionsPerMonth: 8,
       effectivePerSession: "€9.38",
-      discount: "15%",
+      discount: "22%",
       total: "€75",
     },
     {
       package: "3×/week Monthly",
       sessionsPerMonth: 12,
-      effectivePerSession: "€7.50",
-      discount: "32%",
-      total: "€90",
+      effectivePerSession: "€8.33",
+      discount: "31%",
+      total: "€100",
     },
   ] satisfies TrainingPackageRow[],
 };
 
 export const outdoorTrainingPackages = {
-  subtitle: "Spring and Fall • Max 12 participants • Monthly rates only",
+  subtitle: "Spring and Fall • Max 10 participants • Monthly rates only",
   rows: [
     {
       package: "Drop-in",
@@ -794,30 +872,30 @@ export const outdoorTrainingPackages = {
     {
       package: "1×/week",
       sessionsPerMonth: 4,
-      effectivePerSession: "€7.50",
-      discount: "25%",
-      total: "€30",
+      effectivePerSession: "€8.75",
+      discount: "13%",
+      total: "€35",
     },
     {
       package: "2×/week",
       sessionsPerMonth: 8,
-      effectivePerSession: "€6.25",
-      discount: "38%",
-      total: "€50",
+      effectivePerSession: "€7.50",
+      discount: "25%",
+      total: "€60",
     },
     {
       package: "3×/week",
       sessionsPerMonth: 12,
-      effectivePerSession: "€5.83",
-      discount: "42%",
-      total: "€70",
+      effectivePerSession: "€6.67",
+      discount: "33%",
+      total: "€80",
     },
     {
       package: "Unlimited (5×/wk)",
       sessionsPerMonth: "~20",
-      effectivePerSession: "€4.25",
-      discount: "58%",
-      total: "€85",
+      effectivePerSession: "€5.00",
+      discount: "50%",
+      total: "€100",
     },
   ] satisfies TrainingPackageRow[],
 };

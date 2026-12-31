@@ -95,6 +95,11 @@ const {
     display: none;
   }
 
+  /* Keyboard: show accent border while summary is focus-visible; mouse click does not stick. */
+  .faq-item:has(.faq-summary:focus-visible) {
+    border-color: var(--color-border-accent);
+  }
+
   .faq-icon {
     display: inline-block;
     transition: transform 0.2s ease-out;

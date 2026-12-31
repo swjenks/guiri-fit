@@ -10,6 +10,26 @@ import {
   localizePersonalTrainingPackages,
 } from "./locale/localizePricing";
 import { spanishContent } from "./locale/spanishContent";
+import { getContactLocations } from "./legalBusiness";
+
+export type ContactInfoItem = (typeof EN.contactInfo)[number] & {
+  locations?: ReturnType<typeof getContactLocations>;
+};
+
+function contactInfoWithLocations(
+  contactInfo: typeof EN.contactInfo,
+  locale: Locale,
+): ContactInfoItem[] {
+  return contactInfo.map((item) =>
+    item.icon === "ri-map-pin-line"
+      ? {
+          ...item,
+          link: null,
+          locations: getContactLocations(locale),
+        }
+      : item,
+  );
+}
 
 export type SiteContent = ReturnType<typeof getSiteContent>;
 
@@ -41,6 +61,7 @@ export function getSiteContent(locale: Locale) {
   if (locale === "en") {
     return {
       ...EN,
+      contactInfo: contactInfoWithLocations(EN.contactInfo, locale),
       locale,
       ui,
       pages,
@@ -83,6 +104,7 @@ export function getSiteContent(locale: Locale) {
   return {
     ...EN,
     ...es,
+    contactInfo: contactInfoWithLocations(es.contactInfo, locale),
     features,
     classes,
     locale,

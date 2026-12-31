@@ -8,7 +8,6 @@ const {
   features,
   isServiceComingSoon,
   serviceComingSoonMessage,
-  siteData,
   pages,
   ui,
 } = getSiteContent(locale);
@@ -36,17 +35,9 @@ const {
           const comingSoon = serviceSlug
             ? isServiceComingSoon(serviceSlug)
             : false;
-          const isCommunity = serviceSlug === "community";
-          const communityHref =
-            siteData.whatsappCommunityInviteUrl ||
-            localizedPath(locale, "/contact");
-          const cardHref = isCommunity ? communityHref : learnMoreHref;
-          const cardExternal =
-            isCommunity && Boolean(siteData.whatsappCommunityInviteUrl);
-          const ctaLabel = isCommunity ? ui.joinWhatsApp : ui.learnMore;
-          const ctaIcon = isCommunity
-            ? "ri-whatsapp-line"
-            : "ri-arrow-right-line";
+          const cardHref = learnMoreHref;
+          const ctaLabel = ui.learnMore;
+          const ctaIcon = "ri-arrow-right-line";
 
           const cardShellClass = [
             comingSoon
@@ -91,13 +82,7 @@ const {
               {cardBody}
             </article>
           ) : (
-            <a
-              href={cardHref}
-              class:list={cardShellClass}
-              {...(cardExternal
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
+            <a href={cardHref} class:list={cardShellClass}>
               {cardBody}
             </a>
           );

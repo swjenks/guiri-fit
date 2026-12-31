@@ -77,7 +77,7 @@ export function localizeOutdoorTrainingPackages(
   if (locale === "en") return source;
   return {
     subtitle:
-      "Primavera y otoño • Máx. 12 participantes • Solo tarifas mensuales",
+      "Primavera y otoño • Máx. 10 participantes • Solo tarifas mensuales",
     rows: localizeRows(locale, source.rows),
   };
 }

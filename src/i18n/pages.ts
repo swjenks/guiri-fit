@@ -22,7 +22,7 @@ const en = {
             "Exercises mimic activities such as lifting objects, climbing stairs, or carrying groceries, making everyday tasks easier and safer.",
         },
         {
-          title: "Increased Health and Injury Prevention",
+          title: "Health & Injury Prevention",
           description:
             "By strengthening core muscles, improving balance, and enhancing mobility, this approach reduces the risk of injury during daily life.",
         },
@@ -78,14 +78,16 @@ const en = {
     heroSubtitle:
       "We're here to help you on your fitness journey. Get in touch today!",
     getInTouch: "Get In Touch",
-    hoursTitle: "Hours",
-    hoursNote: "Seasonal hours — see the Hours page for the full schedule.",
-    hoursCetLine: "Times shown in CET. See the full calendar",
+    availabilityTitle: "Availability",
+    availabilityNote:
+      "Seasonal availability — see the Hours page for the full calendar.",
+    availabilityCetLine: "Times shown in CET. See the full calendar",
     hoursLinkLabel: "here",
     viewHours: "View hours",
     followUs: "Follow Us",
     mapTitle: "Find Me in Granada",
     mapPlaceholder: "Map loading…",
+    openInMaps: "Open in Google Maps",
   },
   hours: {
     metaDescription: "Weekly training hours and class schedule in Granada",
@@ -203,14 +205,16 @@ const es: PageCopy = {
     heroSubtitle:
       "Estoy aquí para ayudarte en tu camino fitness. ¡Escríbeme hoy!",
     getInTouch: "Hablemos",
-    hoursTitle: "Horario",
-    hoursNote: "Horario según temporada — consulta la página de Horarios.",
-    hoursCetLine: "Horas en CET. Calendario completo",
+    availabilityTitle: "Disponibilidad",
+    availabilityNote:
+      "Disponibilidad según temporada — consulta la página de Horarios para el calendario completo.",
+    availabilityCetLine: "Horas en CET. Calendario completo",
     hoursLinkLabel: "aquí",
     viewHours: "Ver horarios",
     followUs: "Sígueme",
     mapTitle: "Encuéntrame en Granada",
     mapPlaceholder: "Cargando mapa…",
+    openInMaps: "Abrir en Google Maps",
   },
   hours: {
     metaDescription: "Horarios semanales y calendario de entrenamiento en Granada",

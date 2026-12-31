@@ -33,11 +33,13 @@ const classLabels = {
     GuiriFit: "GUIRIFIT",
     "Open Availability": "Open Availability",
     "Outdoor Training": "Outdoor Training",
+    "Future GUIRIFIT Availability": "Future GUIRIFIT Availability",
   },
   es: {
     GuiriFit: "GUIRIFIT",
     "Open Availability": "Disponibilidad abierta",
     "Outdoor Training": "Entrenamiento al aire libre",
+    "Future GUIRIFIT Availability": "Futura disponibilidad GUIRIFIT",
   },
 } as const;
 

@@ -41,8 +41,9 @@ function pct(value: number) {
   }
   {
     slots.map((slot) => {
-      const isBrand =
-        slot.class === brandName || slot.class === "Outdoor Training";
+      const isBrand = slot.class === brandName;
+      const isOutdoor = slot.class === "Outdoor Training";
+      const isFuture = slot.class === "Future GUIRIFIT Availability";
       const { top, height } = layoutSlotPercent(slot.time, range);
       const title = translateScheduleClass(locale, slot.class);
       return (
@@ -50,7 +51,13 @@ function pct(value: number) {
           href={contactHref}
           class:list={[
             "schedule-event",
-            isBrand ? "schedule-event--brand" : "schedule-event--open",
+            isBrand
+              ? "schedule-event--brand"
+              : isOutdoor
+                ? "schedule-event--outdoor"
+                : isFuture
+                  ? "schedule-event--future"
+                  : "schedule-event--open",
           ]}
           style={`top: ${pct(top)}; height: ${pct(height)}`}
         >
