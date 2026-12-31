@@ -88,6 +88,20 @@ const en = {
     mapTitle: "Find Me in Granada",
     mapPlaceholder: "Map loading…",
     openInMaps: "Open in Google Maps",
+    responseTimeTitle: "Response Time",
+    responseTimeIntro:
+      "I'm committed to getting back to you quickly. Here's what you can expect:",
+    responseTimeEmailLabel: "Email inquiries:",
+    responseTimeEmailBody:
+      "I respond within 24 hours during business days",
+    responseTimePhoneLabel: "Phone / WhatsApp:",
+    responseTimePhoneBody:
+      "I typically reply within a few hours during business days",
+    responseTimeFormLabel: "Form submissions:",
+    responseTimeFormBody:
+      "Confirmation within 2 hours, full response within 24 hours",
+    responseTimeUrgentLabel: "Urgent matters:",
+    responseTimeUrgentBody: "Call me directly for immediate assistance",
   },
   hours: {
     metaDescription: "Weekly training hours and class schedule in Granada",
@@ -215,6 +229,20 @@ const es: PageCopy = {
     mapTitle: "Encuéntrame en Granada",
     mapPlaceholder: "Cargando mapa…",
     openInMaps: "Abrir en Google Maps",
+    responseTimeTitle: "Tiempo de respuesta",
+    responseTimeIntro:
+      "Me comprometo a responderte rápido. Esto es lo que puedes esperar:",
+    responseTimeEmailLabel: "Consultas por email:",
+    responseTimeEmailBody:
+      "Respondo en un plazo de 24 horas en días laborables",
+    responseTimePhoneLabel: "Teléfono / WhatsApp:",
+    responseTimePhoneBody:
+      "Suelo responder en unas horas en días laborables",
+    responseTimeFormLabel: "Formularios:",
+    responseTimeFormBody:
+      "Confirmación en 2 horas, respuesta completa en 24 horas",
+    responseTimeUrgentLabel: "Asuntos urgentes:",
+    responseTimeUrgentBody: "Llámame directamente para asistencia inmediata",
   },
   hours: {
     metaDescription: "Horarios semanales y calendario de entrenamiento en Granada",

@@ -1,10 +1,10 @@
 ---
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { localizedPath } from "../i18n/paths";
 import { legalPaths } from "../i18n/legal";
 import { getSiteContent } from "../data/getSiteContent";
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { siteData, ui } = getSiteContent(locale);
 const mailto = `mailto:${siteData.email}`;
 const privacyHref = localizedPath(locale, legalPaths.privacy);
@@ -96,7 +96,7 @@ const privacyHref = localizedPath(locale, legalPaths.privacy);
       id="privacy-consent"
       name="privacy-consent"
       required
-      class="mt-1 h-4 w-4 shrink-0 accent-[var(--color-primary)]"
+      class="mt-1 h-4 w-4 shrink-0 accent-primary"
     />
     <label for="privacy-consent" class="text-sm leading-relaxed text-text-secondary">
       {ui.contactFormPrivacyLabelBefore}{" "}

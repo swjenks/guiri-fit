@@ -6,7 +6,12 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<span class:list={["brand-name font-heading", className]}>
-  <span class="brand-name-guiri">GUIRI</span>
-  <span class="brand-name-fit">FIT</span>
+<span
+  class:list={[
+    "brand-name font-heading text-[1.75rem] leading-[1.1] tracking-[-0.02em]",
+    className,
+  ]}
+>
+  <span class="font-normal">GUIRI</span>
+  <span class="font-bold">FIT</span>
 </span>

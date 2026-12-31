@@ -23,7 +23,6 @@ export function initScheduleCarousel(root: HTMLElement) {
     tabs.forEach((tab, i) => {
       const selected = i === index;
       tab.setAttribute("aria-selected", selected ? "true" : "false");
-      tab.classList.toggle("is-active", selected);
     });
   };
 

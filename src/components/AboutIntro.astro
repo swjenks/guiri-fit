@@ -1,8 +1,8 @@
 ---
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { pages } = getSiteContent(locale);
 const intro = pages.home.aboutIntro;
 ---

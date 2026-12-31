@@ -1,6 +1,6 @@
 ---
 import type { TrainingPackageRow } from "../data/siteData";
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
 interface Props {
@@ -9,7 +9,7 @@ interface Props {
   totalColumnLabel?: string;
 }
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const table = getSiteContent(locale).ui.pricingTable;
 
 const { rows, tableId, totalColumnLabel = table.total } = Astro.props;
@@ -17,7 +17,8 @@ const { rows, tableId, totalColumnLabel = table.total } = Astro.props;
 const rowBorder = (index: number, length: number) =>
   index < length - 1 ? "border-b border-border-primary/50" : "";
 
-const rowClass = "site-table__row";
+const metricTabClass =
+  "rounded-lg border border-border-primary/60 bg-bg-secondary px-2.5 py-2 text-xs font-semibold text-text-tertiary transition-colors aria-selected:border-primary aria-selected:bg-primary/15 aria-selected:text-primary sm:px-3 sm:text-sm";
 ---
 
 <div
@@ -28,39 +29,39 @@ const rowClass = "site-table__row";
   data-pricing-metric-discount={table.discount}
 >
   <div
-    class="site-table-card"
+    class="min-w-0 overflow-hidden rounded-xl border border-border-primary bg-bg-primary"
   >
     <!-- Compact: fixed package + total, swappable center metric -->
     <div class="p-3 sm:p-4" data-pricing-compact hidden>
       <div
-        class="pricing-metric-tabs"
+        class="flex flex-wrap justify-center gap-2"
         role="tablist"
         aria-label={`${table.ariaPricingDetails} ${tableId}`}
       >
         <button
           type="button"
           role="tab"
-          class="pricing-metric-tab is-active"
+          class={metricTabClass}
           data-pricing-metric-tab="sessions"
           aria-selected="true"
         >
-          <span class="pricing-metric-tab-long">{table.sessionsPerMonth}</span>
-          <span class="pricing-metric-tab-short">{table.sessionsShort}</span>
+          <span class="hidden sm:inline">{table.sessionsPerMonth}</span>
+          <span class="sm:hidden">{table.sessionsShort}</span>
         </button>
         <button
           type="button"
           role="tab"
-          class="pricing-metric-tab"
+          class={metricTabClass}
           data-pricing-metric-tab="effective"
           aria-selected="false"
         >
-          <span class="pricing-metric-tab-long">{table.effectivePerSession}</span>
-          <span class="pricing-metric-tab-short">{table.effectiveShort}</span>
+          <span class="hidden sm:inline">{table.effectivePerSession}</span>
+          <span class="sm:hidden">{table.effectiveShort}</span>
         </button>
         <button
           type="button"
           role="tab"
-          class="pricing-metric-tab"
+          class={metricTabClass}
           data-pricing-metric-tab="discount"
           aria-selected="false"
         >
@@ -68,8 +69,8 @@ const rowClass = "site-table__row";
         </button>
       </div>
 
-      <div class="pricing-compact-table-wrap mt-3">
-        <table class="pricing-compact-table w-full table-fixed text-text-secondary">
+      <div class="mt-3 min-w-0">
+        <table class="w-full table-fixed text-text-secondary">
           <colgroup>
             <col class="w-[38%]" />
             <col class="w-[34%]" />
@@ -78,7 +79,7 @@ const rowClass = "site-table__row";
           <thead>
             <tr class="border-b border-border-primary">
               <th
-                class="pricing-compact-edge pricing-compact-edge--start px-2 py-3 text-left text-sm font-semibold text-text-primary sm:px-3"
+                class="bg-bg-primary px-2 py-3 text-left text-sm font-semibold text-text-primary sm:px-3"
               >
                 {table.package}
               </th>
@@ -89,7 +90,7 @@ const rowClass = "site-table__row";
                 {table.sessionsPerMonth}
               </th>
               <th
-                class="pricing-compact-edge pricing-compact-edge--end px-2 py-3 text-right text-sm font-semibold text-text-primary sm:px-3"
+                class="bg-bg-primary px-2 py-3 text-right text-sm font-semibold text-text-primary sm:px-3"
               >
                 {totalColumnLabel}
               </th>
@@ -98,8 +99,8 @@ const rowClass = "site-table__row";
           <tbody>
             {
               rows.map((row, index) => (
-                <tr class:list={[rowClass, rowBorder(index, rows.length)]}>
-                  <td class="pricing-compact-edge pricing-compact-edge--start px-2 py-3 text-sm font-medium text-text-primary sm:px-3">
+                <tr class:list={[rowBorder(index, rows.length)]}>
+                  <td class="bg-bg-primary px-2 py-3 text-sm font-medium text-text-primary sm:px-3">
                     {row.package}
                   </td>
                   <td class="px-2 py-3 text-center text-sm sm:px-3">
@@ -120,8 +121,8 @@ const rowClass = "site-table__row";
                       {row.discount ?? "—"}
                     </span>
                   </td>
-                  <td class="pricing-compact-edge pricing-compact-edge--end px-2 py-3 text-right text-sm sm:px-3">
-                    <span class="site-table__total-value">
+                  <td class="bg-bg-primary px-2 py-3 text-right text-sm sm:px-3">
+                    <span class="font-bold text-primary tabular-nums">
                       {row.total}
                     </span>
                   </td>
@@ -135,35 +136,35 @@ const rowClass = "site-table__row";
 
     <!-- Desktop: full table -->
     <div class="min-w-0 overflow-x-auto" data-pricing-desktop>
-      <table class="site-table site-table--wide">
+      <table class="w-full min-w-[640px] table-fixed">
         <colgroup>
-          <col style="width: 30%" />
-          <col style="width: 17%" />
-          <col style="width: 22%" />
-          <col style="width: 15%" />
-          <col style="width: 16%" />
+          <col class="w-[30%]" />
+          <col class="w-[17%]" />
+          <col class="w-[22%]" />
+          <col class="w-[15%]" />
+          <col class="w-[16%]" />
         </colgroup>
         <thead>
           <tr class="border-b border-border-primary">
-            <th class="text-left">{table.package}</th>
-            <th class="text-center">{table.sessionsPerMonth}</th>
-            <th class="text-center">{table.effectivePerSession}</th>
-            <th class="text-center">{table.discount}</th>
-            <th class="site-table__total">{totalColumnLabel}</th>
+            <th class="px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.package}</th>
+            <th class="px-4 py-4 text-center text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.sessionsPerMonth}</th>
+            <th class="px-4 py-4 text-center text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.effectivePerSession}</th>
+            <th class="px-4 py-4 text-center text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.discount}</th>
+            <th class="px-4 py-4 text-right text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{totalColumnLabel}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="text-text-secondary">
           {
             rows.map((row, index) => (
-              <tr class:list={[rowClass, rowBorder(index, rows.length)]}>
-                <td>{row.package}</td>
-                <td class="text-center tabular-nums">{row.sessionsPerMonth}</td>
-                <td class="text-center tabular-nums">
+              <tr class:list={[rowBorder(index, rows.length)]}>
+                <td class="px-4 py-4 font-medium text-text-primary sm:px-6">{row.package}</td>
+                <td class="px-4 py-4 text-center tabular-nums sm:px-6">{row.sessionsPerMonth}</td>
+                <td class="px-4 py-4 text-center tabular-nums sm:px-6">
                   {row.effectivePerSession}
                 </td>
-                <td class="text-center">{row.discount ?? "—"}</td>
-                <td class="site-table__total">
-                  <span class="site-table__total-value">
+                <td class="px-4 py-4 text-center sm:px-6">{row.discount ?? "—"}</td>
+                <td class="px-4 py-4 text-right sm:px-6">
+                  <span class="font-bold text-primary tabular-nums">
                     {row.total}
                   </span>
                 </td>

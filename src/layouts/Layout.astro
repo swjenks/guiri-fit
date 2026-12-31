@@ -3,7 +3,7 @@ import "../styles/global.css";
 import "remixicon/fonts/remixicon.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
   description?: string;
 }
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { siteData } = getSiteContent(locale);
 
 const { title = siteData.name, description = siteData.description } =

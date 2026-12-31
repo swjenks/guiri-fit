@@ -1,9 +1,9 @@
 ---
 import PricingPackagesTable from "./PricingPackagesTable.astro";
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { outdoorTrainingPackages, pricingSectionCopy, ui, contactHref } =
   getSiteContent(locale);
 const { subtitle, rows } = outdoorTrainingPackages;

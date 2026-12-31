@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import LawyerReviewBanner from "./LawyerReviewBanner.astro";
-import type { Locale } from "../../i18n/config";
+import { resolveLocale } from "../../i18n/config";
 import { getLegal } from "../../i18n/legal";
 import type { LegalPageContent } from "../../i18n/legal/types";
 
@@ -9,7 +9,7 @@ interface Props {
   content: LegalPageContent;
 }
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { t } = getLegal(locale);
 const { content } = Astro.props;
 ---

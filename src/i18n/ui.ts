@@ -13,7 +13,6 @@ export type UiStrings = {
   startYourJourney: string;
   aboutMe: string;
   learnMore: string;
-  comingSoonOverlay: string;
   socialComingSoon: string;
   faqTitle: string;
   faqStillQuestions: string;
@@ -33,16 +32,8 @@ export type UiStrings = {
   contactFormEmailPlaceholder: string;
   contactFormWhatsAppPlaceholder: string;
   contactFormMessagePlaceholder: string;
-  heroCoachName: string;
   testimonialsTitle: string;
   groupTrainingSizeTab: string;
-  successStories: {
-    title: string;
-    subtitle: string;
-    before: string;
-    after: string;
-    yearsOld: string;
-  };
   pricingTable: {
     package: string;
     total: string;
@@ -58,6 +49,7 @@ export type UiStrings = {
   };
   notFound: {
     title: string;
+    body: string;
     home: string;
     contact: string;
   };
@@ -76,7 +68,6 @@ const en: UiStrings = {
   startYourJourney: "Start Your Journey",
   aboutMe: "About Me",
   learnMore: "Learn More",
-  comingSoonOverlay: "Online Options Coming Soon",
   socialComingSoon: "Social Media to come eventually...",
   faqTitle: "Frequently Asked Questions",
   faqStillQuestions: "Still have questions?",
@@ -100,16 +91,8 @@ const en: UiStrings = {
   contactFormEmailPlaceholder: "john@example.com",
   contactFormWhatsAppPlaceholder: "+34 600 000 000",
   contactFormMessagePlaceholder: "Tell me about your fitness goals…",
-  heroCoachName: "Coach Shawn",
   testimonialsTitle: "What Members Say",
   groupTrainingSizeTab: "Group training size",
-  successStories: {
-    title: "Success Stories",
-    subtitle: "Real transformations from real members",
-    before: "Before",
-    after: "After",
-    yearsOld: "years old",
-  },
   pricingTable: {
     package: "Package",
     total: "Total",
@@ -125,6 +108,7 @@ const en: UiStrings = {
   },
   notFound: {
     title: "Page Not Found",
+    body: "The page you're looking for doesn't exist or has been moved.",
     home: "Back to Home",
     contact: "Contact Me",
   },
@@ -143,7 +127,6 @@ const es: UiStrings = {
   startYourJourney: "Empieza tu camino",
   aboutMe: "Sobre mí",
   learnMore: "Saber más",
-  comingSoonOverlay: "Opciones online próximamente",
   socialComingSoon: "Redes sociales próximamente…",
   faqTitle: "Preguntas frecuentes",
   faqStillQuestions: "¿Sigues con dudas?",
@@ -167,16 +150,8 @@ const es: UiStrings = {
   contactFormEmailPlaceholder: "tu@correo.com",
   contactFormWhatsAppPlaceholder: "+34 600 000 000",
   contactFormMessagePlaceholder: "Cuéntame tus objetivos fitness…",
-  heroCoachName: "Coach Shawn",
   testimonialsTitle: "Lo que dicen los miembros",
   groupTrainingSizeTab: "Tamaño del grupo",
-  successStories: {
-    title: "Historias de éxito",
-    subtitle: "Transformaciones reales de personas reales",
-    before: "Antes",
-    after: "Después",
-    yearsOld: "años",
-  },
   pricingTable: {
     package: "Paquete",
     total: "Total",
@@ -192,6 +167,7 @@ const es: UiStrings = {
   },
   notFound: {
     title: "Página no encontrada",
+    body: "La página que buscas no existe o se ha movido.",
     home: "Volver al inicio",
     contact: "Contacto",
   },

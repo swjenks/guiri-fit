@@ -1,0 +1,59 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ScheduleSeasonBlock from "../ScheduleSeasonBlock.astro";
+import ScheduleSeasonInit from "../ScheduleSeasonInit.astro";
+import { resolveLocale } from "../../i18n/config";
+import { getScheduleSeasonCopy, getCalendarDayLabels } from "../../i18n/schedule";
+import { getSiteContent } from "../../data/getSiteContent";
+import {
+  outdoorScheduleDays,
+  scheduleDays,
+  toCalendarDays,
+} from "../../utils/classSchedule";
+
+const locale = resolveLocale(Astro.currentLocale);
+const { siteData, pages } = getSiteContent(locale);
+const seasonCopy = getScheduleSeasonCopy(locale);
+const dayLabels = getCalendarDayLabels(locale);
+
+const springFallDays = toCalendarDays(outdoorScheduleDays, dayLabels);
+const summerWinterDays = toCalendarDays(scheduleDays, dayLabels);
+const copy = pages.hours;
+---
+
+<Layout
+  title={`${copy.heroTitle} - ${siteData.name}`}
+  description={copy.metaDescription}
+>
+  <ScheduleSeasonInit />
+  <section class="page-hero-bg">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto mb-12 max-w-3xl text-center">
+        <h1 class="mb-6 text-3xl font-bold text-text-primary md:text-4xl">
+          {copy.heroTitle}
+        </h1>
+        <p class="text-xl text-text-secondary">{copy.heroSubtitle}</p>
+      </div>
+
+      <div class="flex flex-col gap-14 p-4 sm:p-6 md:gap-16">
+        <ScheduleSeasonBlock
+          season="spring-fall"
+          title={seasonCopy.springFall.title}
+          description={seasonCopy.springFall.description}
+          days={springFallDays}
+          brandName={siteData.scheduleBrandClass}
+        />
+        <ScheduleSeasonBlock
+          season="summer-winter"
+          title={seasonCopy.summerWinter.title}
+          description={seasonCopy.summerWinter.description}
+          days={summerWinterDays}
+          brandName={siteData.scheduleBrandClass}
+        />
+        <p class="order-3 mt-2 text-center text-sm text-text-tertiary">
+          {copy.disclaimer}
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

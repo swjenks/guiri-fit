@@ -1,5 +1,5 @@
 ---
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 import { socialLinks } from "../data/siteData";
 
@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { variant = "footer" } = Astro.props;
-const locale = (Astro.currentLocale ?? "en") as Locale;
-const { siteData, socialLinksEnabled, socialMediaComingSoonNote } =
+const locale = resolveLocale(Astro.currentLocale);
+const { siteData, socialLinksEnabled, socialMediaComingSoonNote, ui } =
   getSiteContent(locale);
 
 const iconWrapperClass =
@@ -17,10 +17,7 @@ const iconWrapperClass =
     ? "flex h-12 w-12 items-center justify-center rounded-lg bg-bg-tertiary text-text-tertiary"
     : "flex h-10 w-10 items-center justify-center rounded-lg bg-bg-secondary text-text-tertiary";
 
-const linkWrapperClass =
-  variant === "contact"
-    ? `${iconWrapperClass} btn-interactive hover:bg-primary hover:text-bg-primary`
-    : `${iconWrapperClass} btn-interactive hover:bg-primary hover:text-bg-primary`;
+const linkWrapperClass = `${iconWrapperClass} btn-interactive hover:bg-primary hover:text-bg-primary`;
 ---
 
 <div>
@@ -43,7 +40,7 @@ const linkWrapperClass =
         ) : (
           <span
             class={`${iconWrapperClass} opacity-60`}
-            aria-label={`${social.label} (coming soon)`}
+            aria-label={`${social.label} (${ui.socialComingSoon})`}
           >
             <i class={`${social.icon} text-xl`} aria-hidden="true"></i>
           </span>

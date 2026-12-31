@@ -1,0 +1,108 @@
+---
+import FAQ from "../FAQ.astro";
+import Layout from "../../layouts/Layout.astro";
+import PricingServiceCategories from "../PricingServiceCategories.astro";
+import PricingGuirifitTable from "../PricingGuirifitTable.astro";
+import PricingPersonalTrainingTables from "../PricingPersonalTrainingTables.astro";
+import PricingNutritionSupportTable from "../PricingNutritionSupportTable.astro";
+import PricingOutdoorTrainingTable from "../PricingOutdoorTrainingTable.astro";
+import { resolveLocale } from "../../i18n/config";
+import { getSiteContent } from "../../data/getSiteContent";
+
+const locale = resolveLocale(Astro.currentLocale);
+const { siteData, paymentOptions, pricingFaqs, pages, contactHref } =
+  getSiteContent(locale);
+const copy = pages.pricing;
+---
+
+<Layout
+  title={`${copy.heroTitle} - ${siteData.name}`}
+  description={copy.metaDescription}
+>
+  <section class="page-hero-bg">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto mb-16 max-w-3xl text-center">
+        <h1 class="mb-6 text-3xl font-bold text-text-primary md:text-4xl">
+          {copy.heroTitle}
+        </h1>
+        <p class="text-xl text-text-secondary">{copy.heroSubtitle}</p>
+      </div>
+
+      <PricingGuirifitTable />
+      <PricingPersonalTrainingTables />
+      <PricingOutdoorTrainingTable />
+      <PricingNutritionSupportTable />
+      <PricingServiceCategories categories={paymentOptions.categories} />
+    </div>
+  </section>
+
+  <section class="bg-bg-primary py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="mb-12 text-center text-4xl font-bold text-text-primary">
+        {copy.paymentTitle}
+      </h2>
+      <div class="mx-auto max-w-4xl">
+        <div class="card-static mb-8 p-8">
+          <h3 class="mb-6 text-center text-2xl font-bold text-text-primary">
+            {copy.paymentMethodsTitle}
+          </h3>
+          <div class="flex flex-wrap justify-center gap-4">
+            {
+              paymentOptions.methods.map((method) => (
+                <div class="card-static px-6 py-3">
+                  <span class="font-medium text-text-secondary">{method}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="card-static bg-primary/10 p-6 text-center">
+            <i class="ri-group-line mb-4 text-4xl text-primary"></i>
+            <h4 class="mb-2 text-xl font-bold text-text-primary">
+              {paymentOptions.freeSeasonalClass.title}
+            </h4>
+            <p class="text-text-secondary">
+              {paymentOptions.freeSeasonalClass.description}
+            </p>
+          </div>
+          <div class="card-static bg-primary/10 p-6 text-center">
+            <i class="ri-gift-line mb-4 text-4xl text-primary"></i>
+            <h4 class="mb-2 text-xl font-bold text-text-primary">
+              {paymentOptions.freeConsultation.title}
+            </h4>
+            <p class="text-text-secondary">
+              {paymentOptions.freeConsultation.description}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FAQ
+    id="payment-questions"
+    items={pricingFaqs}
+    title={copy.faqSectionTitle}
+    showFooter={false}
+  />
+
+  <section class="section-cta-gradient">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="mb-4 text-3xl font-bold text-bg-primary md:text-4xl">
+        {copy.ctaTitle}
+      </h2>
+      <p class="mx-auto mb-8 max-w-2xl text-xl text-bg-primary/90">
+        {copy.ctaBody}
+      </p>
+      <a
+        href={contactHref}
+        class="btn-interactive inline-flex items-center justify-center gap-3 rounded-lg bg-bg-primary px-8 py-4 text-lg font-bold text-text-primary shadow-lg hover:bg-bg-secondary"
+      >
+        {copy.ctaButton}
+        <i class="ri-arrow-right-line"></i>
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,8 +1,8 @@
 ---
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getSiteContent } from "../data/getSiteContent";
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { nutritionSupportPackages, pricingSectionCopy, ui, contactHref } =
   getSiteContent(locale);
 const table = ui.pricingTable;
@@ -23,31 +23,26 @@ const rowBorder = (index: number, length: number) =>
   <div class="flex flex-col gap-8">
     <div class="min-w-0">
       <div
-        class="site-table-card min-w-0 overflow-x-auto"
+        class="min-w-0 overflow-x-auto rounded-xl border border-border-primary bg-bg-primary"
       >
-        <table class="site-table site-table--auto site-table--cells-top min-w-[520px]">
+        <table class="w-full min-w-[520px] table-auto">
           <thead>
             <tr class="border-b border-border-primary">
-              <th class="text-left">{table.service}</th>
-              <th class="text-left">{table.whatsIncluded}</th>
-              <th class="site-table__price-col">{table.price}</th>
+              <th class="px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.service}</th>
+              <th class="px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.whatsIncluded}</th>
+              <th class="w-22 whitespace-nowrap px-4 py-4 text-right text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{table.price}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="text-text-secondary">
             {
               rows.map((row, index) => (
-                <tr
-                  class:list={[
-                    "site-table__row",
-                    rowBorder(index, rows.length),
-                  ]}
-                >
-                  <td class="site-table__service-col">{row.service}</td>
-                  <td class="site-table__included-col">
+                <tr class:list={[rowBorder(index, rows.length)]}>
+                  <td class="w-[26%] min-w-30 px-4 py-4 align-top font-medium text-text-primary sm:px-6">{row.service}</td>
+                  <td class="px-4 py-4 align-top text-sm leading-relaxed sm:px-6">
                     {row.whatsIncluded}
                   </td>
-                  <td class="site-table__price-col">
-                    <span class="site-table__total-value">
+                  <td class="w-22 whitespace-nowrap px-4 py-4 text-right align-top sm:px-6">
+                    <span class="font-bold text-primary tabular-nums">
                       {row.price}
                     </span>
                   </td>

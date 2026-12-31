@@ -13,15 +13,15 @@ interface Props {
 const { days } = Astro.props;
 ---
 
-<div class="schedule-day-toolbar">
-  <div class="schedule-day-tabs" role="tablist" aria-label="Schedule days">
+<div class="border-b border-border-primary/60 bg-bg-primary px-4 py-2.5">
+  <div class="flex justify-center gap-2" role="tablist" aria-label="Schedule days">
     {
       days.map((day, index) => (
         <button
           type="button"
           class:list={[
-            "schedule-day-tab",
-            day.closed && "schedule-day-tab--closed",
+            "flex h-9 min-w-9 shrink-0 items-center justify-center rounded-full border border-border-primary/60 bg-bg-secondary px-2 text-sm font-semibold text-text-tertiary transition-colors aria-selected:border-primary aria-selected:bg-primary/15 aria-selected:text-primary",
+            day.closed && "border-border-primary/40 text-text-muted opacity-70",
           ]}
           role="tab"
           data-schedule-day-tab
@@ -29,10 +29,10 @@ const { days } = Astro.props;
           aria-selected={index === 0 ? "true" : "false"}
           aria-label={day.closed ? `${day.label}, no training` : day.label}
         >
-          <span class="schedule-day-tab-letter">
+          <span class="sm:hidden">
             {dayTabLetter(day.label, index, days.length)}
           </span>
-          <span class="schedule-day-tab-short">
+          <span class="hidden text-xs uppercase sm:inline">
             {dayTabShort(day.label, index, days.length)}
           </span>
         </button>

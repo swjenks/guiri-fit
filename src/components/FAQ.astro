@@ -1,5 +1,5 @@
 ---
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { localizedPath } from "../i18n/paths";
 import { getSiteContent } from "../data/getSiteContent";
 
@@ -13,7 +13,7 @@ interface Props {
   showFooter?: boolean;
 }
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { faqs, ui, contactHref } = getSiteContent(locale);
 
 const {
@@ -41,12 +41,15 @@ const {
     <div class="space-y-4">
       {
         items.map((faq) => (
-          <details class="faq-item card-disclosure">
-            <summary class="faq-summary flex items-center justify-between p-6 cursor-pointer list-none rounded-xl">
+          <details class="group card-disclosure has-[:focus-visible]:border-border-accent">
+            <summary class="group/faq flex items-center justify-between p-6 cursor-pointer list-none rounded-xl [&::-webkit-details-marker]:hidden">
               <h3 class="text-xl font-bold text-text-primary pr-4">
                 {faq.question}
               </h3>
-              <i class="faq-icon ri-arrow-down-s-line text-2xl text-primary shrink-0" aria-hidden="true" />
+              <i
+                class="ri-arrow-down-s-line inline-block shrink-0 text-2xl text-primary transition-transform duration-200 ease-out group-open:rotate-180 motion-safe:group-hover/faq:translate-y-1 motion-safe:group-open:group-hover/faq:-translate-y-1"
+                aria-hidden="true"
+              />
             </summary>
             <div class="px-6 pb-6">
               <p class="text-text-secondary leading-relaxed whitespace-pre-line">
@@ -89,33 +92,3 @@ const {
     }
   </div>
 </section>
-
-<style>
-  details summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* Keyboard: show accent border while summary is focus-visible; mouse click does not stick. */
-  .faq-item:has(.faq-summary:focus-visible) {
-    border-color: var(--color-border-accent);
-  }
-
-  .faq-icon {
-    display: inline-block;
-    transition: transform 0.2s ease-out;
-  }
-
-  details[open] .faq-icon {
-    transform: rotate(180deg);
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .faq-item:not([open]) .faq-summary:hover .faq-icon {
-      transform: translateY(0.25rem);
-    }
-
-    .faq-item[open] .faq-summary:hover .faq-icon {
-      transform: rotate(180deg) translateY(-0.25rem);
-    }
-  }
-</style>

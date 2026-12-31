@@ -17,7 +17,7 @@ const range = getCalendarRange(daySchedules);
 const hourMarkers = getHourMarkers(range.start, range.end);
 ---
 
-<div class="schedule-calendar">
+<div class="schedule-calendar overflow-hidden rounded-xl border border-border-primary bg-bg-secondary">
   <!-- Below md: one day per swipe -->
   <div class="schedule-mobile md:hidden" data-schedule-carousel>
     <ScheduleDayTabs days={days} />
@@ -42,7 +42,7 @@ const hourMarkers = getHourMarkers(range.start, range.end);
   </div>
 
   <!-- md and up: full week -->
-  <div class="schedule-desktop hidden md:block">
+  <div class="schedule-desktop hidden overflow-x-hidden md:block">
     <div
       class="schedule-calendar-grid min-w-0"
       style={`--day-count: ${days.length}`}

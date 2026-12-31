@@ -215,7 +215,6 @@ export function isServiceComingSoon(slug: string): boolean {
 
 export function serviceCta(
   slug: string,
-  _variant?: "home" | "detail",
 ): { label: string; href: string; external: boolean } {
   if (slug === "community") {
     return {
@@ -230,47 +229,6 @@ export function serviceCta(
     external: false,
   };
 }
-
-export const pricingPlans = [
-  {
-    name: "Basic",
-    price: "$29",
-    period: "/month",
-    features: [
-      "Access to gym facilities",
-      "Basic equipment usage",
-      "Locker room access",
-      "Free parking",
-    ],
-    popular: false,
-  },
-  {
-    name: "Premium",
-    price: "$59",
-    period: "/month",
-    features: [
-      "Everything in Basic",
-      "Group classes included",
-      "Personal trainer consultation",
-      "Nutrition guidance",
-      "24/7 access",
-    ],
-    popular: true,
-  },
-  {
-    name: "Elite",
-    price: "$99",
-    period: "/month",
-    features: [
-      "Everything in Premium",
-      "Unlimited personal training",
-      "Custom meal plans",
-      "Priority class booking",
-      "Spa & recovery access",
-    ],
-    popular: false,
-  },
-];
 
 export const testimonials = [
   {
@@ -373,50 +331,6 @@ const summerWinterFriday = [
   scheduleSlot("15:00–16:00", "Future GUIRIFIT Availability"),
   scheduleSlot("16:00–20:00", "Open Availability"),
 ];
-
-export const classSchedule = summerWinterMondayWednesday;
-
-export const successStories = [
-  {
-    name: "Jessica Martinez",
-    age: 32,
-    duration: "8 months",
-    result: "Lost 45 lbs",
-    story: "I was skeptical at first, but FitZone changed my life. The supportive trainers and community kept me motivated. I've never felt better!",
-    beforeImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=600&fit=crop&q=80",
-    afterImage: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=600&fit=crop&q=80",
-  },
-  {
-    name: "David Thompson",
-    age: 28,
-    duration: "6 months",
-    result: "Gained 20 lbs muscle",
-    story: "The strength training program and nutrition guidance helped me build the physique I always wanted. The trainers are true professionals.",
-    beforeImage: "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=600&fit=crop&q=80",
-    afterImage: "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&h=600&fit=crop&q=80",
-  },
-  {
-    name: "Lisa Anderson",
-    age: 35,
-    duration: "1 year",
-    result: "Completed first marathon",
-    story: "From never running to completing a marathon - FitZone's cardio programs and group classes gave me the endurance and confidence I needed.",
-    beforeImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=600&fit=crop&q=80",
-    afterImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=600&fit=crop&q=80",
-  },
-];
-
-function buildWeekSchedule(weekdaySlots: ReturnType<typeof scheduleSlot>[]) {
-  return {
-    monday: weekdaySlots,
-    tuesday: weekdaySlots,
-    wednesday: weekdaySlots,
-    thursday: weekdaySlots,
-    friday: weekdaySlots,
-    saturday: saturdayOpenAvailability,
-    sunday: [],
-  };
-}
 
 export const fullSchedule = {
   monday: summerWinterMondayWednesday,
@@ -938,12 +852,13 @@ export const paymentOptions = {
     },
   ] satisfies PaymentPlanCategory[],
   freeSeasonalClass: {
-    title: "Free Seasonal Group Class",
-    description: "First-time clients can try one seasonal class for free!",
+    title: "First Class Free",
+    description:
+      "First-time clients can try one GUIRIFIT or outdoor class for free!",
   },
   freeConsultation: {
     title: "Free 20 minute Consultation",
-    description: "Valid for GUIRIFIT and Personal Training options.",
+    description: "Valid for Personal Training options only.",
   },
 };
 

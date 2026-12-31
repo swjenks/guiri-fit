@@ -6,3 +6,7 @@ export const localeLabels: Record<Locale, string> = {
   en: "EN",
   es: "ES",
 };
+
+export function resolveLocale(currentLocale: string | undefined): Locale {
+  return currentLocale === "es" ? "es" : defaultLocale;
+}

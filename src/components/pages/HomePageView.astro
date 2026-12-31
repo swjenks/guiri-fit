@@ -1,0 +1,42 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../Hero.astro";
+import AboutIntro from "../AboutIntro.astro";
+import Features from "../Features.astro";
+import Testimonials from "../Testimonials.astro";
+import FAQ from "../FAQ.astro";
+import { resolveLocale } from "../../i18n/config";
+import { getSiteContent } from "../../data/getSiteContent";
+
+const locale = resolveLocale(Astro.currentLocale);
+const { siteData, pages, contactHref } = getSiteContent(locale);
+---
+
+<Layout
+  title={`${siteData.name} - ${siteData.tagline}`}
+  description={siteData.description}
+>
+  <Hero />
+  <AboutIntro />
+  <Features />
+  <Testimonials />
+  <FAQ subtitle={pages.home.faqSubtitle} />
+
+  <section class="section-cta-gradient">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <h2 class="mb-4 text-3xl font-bold text-bg-primary md:text-4xl">
+        {pages.home.ctaTitle}
+      </h2>
+      <p class="mx-auto mb-8 max-w-2xl text-xl text-bg-primary/90">
+        {pages.home.ctaBody}
+      </p>
+      <a
+        href={contactHref}
+        class="btn-interactive inline-flex items-center justify-center gap-3 rounded-lg bg-bg-primary px-8 py-4 text-lg font-bold text-text-primary shadow-lg hover:bg-bg-secondary"
+      >
+        {pages.home.ctaButton}
+        <i class="ri-arrow-right-line"></i>
+      </a>
+    </div>
+  </section>
+</Layout>

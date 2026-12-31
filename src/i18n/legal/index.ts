@@ -30,9 +30,6 @@ export function getLegal(locale: Locale) {
     privacy: pack.privacy,
     clientFormsIndex,
     intakeForm: pack.intakeForm,
-    healthForm: pack.healthForm,
-    waiver: pack.waiver,
-    mediaConsent: pack.mediaConsent,
     t,
   };
 }

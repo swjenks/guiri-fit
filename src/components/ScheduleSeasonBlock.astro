@@ -1,6 +1,6 @@
 ---
 import ScheduleCalendar from "./ScheduleCalendar.astro";
-import type { Locale } from "../i18n/config";
+import { resolveLocale } from "../i18n/config";
 import { getScheduleUi } from "../i18n/schedule";
 import type { ScheduleSlot } from "../utils/classSchedule";
 import type { ScheduleSeasonKind } from "../utils/scheduleSeason";
@@ -19,16 +19,17 @@ interface Props {
 }
 
 const { season, title, description, days, brandName } = Astro.props;
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const scheduleUi = getScheduleUi(locale);
 ---
 
 <article
-  class="schedule-season-block"
   data-schedule-season={season}
   aria-labelledby={`schedule-season-${season}`}
 >
-  <header class="schedule-season-header">
+  <header
+    class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
+  >
     <div class="min-w-0 flex-1">
       <h2
         id={`schedule-season-${season}`}
@@ -38,7 +39,7 @@ const scheduleUi = getScheduleUi(locale);
       </h2>
       <p class="text-text-secondary text-base md:text-lg">{description}</p>
     </div>
-    <div class="schedule-season-badges shrink-0">
+    <div class="shrink-0">
       <span
         class="schedule-season-badge schedule-season-badge--status-active"
       >

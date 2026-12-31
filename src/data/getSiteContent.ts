@@ -80,7 +80,7 @@ export function getSiteContent(locale: Locale) {
         nutrition: { title: "Nutrition Support" },
         onlineCoaching: { title: "Online Coaching", tbd: "All options TBD" },
       },
-      serviceCta: (slug: string, _variant?: "home" | "detail") =>
+      serviceCta: (slug: string) =>
         buildServiceCta(locale, slug, EN.siteData.whatsappCommunityInviteUrl, ui),
       isServiceComingSoon: EN.isServiceComingSoon,
     };
@@ -127,7 +127,7 @@ export function getSiteContent(locale: Locale) {
       locale,
       EN.nutritionSupportPackages,
     ),
-    serviceCta: (slug: string, _variant?: "home" | "detail") =>
+    serviceCta: (slug: string) =>
       buildServiceCta(locale, slug, EN.siteData.whatsappCommunityInviteUrl, ui),
     isServiceComingSoon: EN.isServiceComingSoon,
   };

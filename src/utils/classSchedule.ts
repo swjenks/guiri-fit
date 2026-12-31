@@ -101,27 +101,6 @@ function parseTimeLabel(time: string): number {
   return hour * 60 + minute;
 }
 
-export function getSortedScheduleTimes(): string[] {
-  const allTimes = new Set<string>();
-
-  for (const day of scheduleDays) {
-    for (const slot of day) {
-      allTimes.add(slot.time);
-    }
-  }
-
-  return Array.from(allTimes).sort(
-    (a, b) => parseTimeLabel(a) - parseTimeLabel(b),
-  );
-}
-
-export function findSlotsForTime(
-  daySchedule: ScheduleSlot[],
-  time: string,
-): ScheduleSlot[] {
-  return daySchedule.filter((slot) => slot.time === time);
-}
-
 function parseClock(clock: string, rangeHint: string): number {
   if (!/\s(AM|PM)/i.test(rangeHint)) {
     const as24 = parse24HourClock(clock);

@@ -40,16 +40,6 @@
   @apply origin-center interactive-motion hover:scale-[1.03] hover:shadow-md;
 }
 
-/** Wide/full-width cards: lighter lift (1% scale + softer shadow). */
-@utility card-interactive-subtle {
-  @apply interactive-motion interactive-border-hover hover:scale-[1.01] hover:shadow-sm;
-}
-
-/** Border + shadow only (no scale) — optional for non-scaling bordered blocks. */
-@utility card-interactive-border {
-  @apply interactive-motion interactive-border-hover hover:shadow-sm;
-}
-
 /** Primary nav logo — home link; matches primary button hover (lift + darker lime). */
 @utility nav-logo-link {
   @apply inline-block origin-center text-primary interactive-motion hover:scale-[1.03] hover:text-primary-hover;
@@ -60,33 +50,13 @@
   @apply inline-flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-4 py-2 text-sm text-text-secondary;
 }
 
-.cert-status-badge {
-  @apply inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide;
-}
-
-.cert-status-badge--certified {
-  @apply border-border-primary/50 bg-bg-secondary text-text-secondary;
-}
-
-.cert-status-badge--progress {
-  @apply border-primary/35 bg-primary/10 text-text-secondary;
-}
-
-@utility hero-profile-parallelogram {
-  aspect-ratio: 4 / 5;
-}
-
 .about-coach-photos {
   --about-photo-cycle: 28s;
   --about-photo-count: 4;
-  aspect-ratio: 4 / 5;
-  background-color: var(--color-bg-primary);
 }
 
 .about-coach-photo-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+  @apply absolute inset-0 opacity-0;
   animation: about-coach-photo-fade var(--about-photo-cycle) linear infinite;
   animation-delay: calc(
     var(--about-photo-index) * var(--about-photo-cycle) / var(--about-photo-count)
@@ -95,8 +65,7 @@
 }
 
 .about-coach-photo-motion {
-  height: 100%;
-  width: 100%;
+  @apply h-full w-full;
   transform: scale(1.03);
   animation: about-coach-photo-ken-burns 18s ease-in-out infinite alternate;
   will-change: transform;
@@ -154,7 +123,6 @@
   @media (prefers-reduced-motion: reduce) {
     :where(
       .card-interactive,
-      .card-interactive-subtle,
       .nav-logo-link,
       .btn-interactive
     ):hover {
@@ -219,9 +187,6 @@
   --color-bg-primary: oklch(28.094% 0 0);
   --color-bg-secondary: oklch(32.594% 0 0);
   --color-bg-tertiary: oklch(37.094% 0 0);
-  --color-bg-card: var(--color-bg-secondary);
-  --color-bg-card-hover: var(--color-bg-tertiary);
-
   /* Color Theme - Text Colors (#FAFAFA) */
   --color-text-primary: oklch(98.51% 0 0);
   --color-text-secondary: oklch(84.51% 0 0);
@@ -235,13 +200,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  @apply scroll-smooth;
 }
 
 body {
   font-family: var(--font-family-body);
-  line-height: 1.6;
-  @apply bg-bg-primary text-text-primary antialiased;
+  @apply bg-bg-primary leading-relaxed text-text-primary antialiased;
 }
 
 h1,
@@ -274,36 +238,18 @@ h6 {
   letter-spacing: -0.015em;
 }
 
-.font-heading {
+@utility font-heading {
   font-family: var(--font-family-heading);
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-}
-
-.brand-name {
-  font-size: 1.75rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.brand-name-guiri {
-  font-weight: 400;
-}
-
-.brand-name-fit {
-  font-weight: 700;
+  @apply uppercase tracking-tight;
 }
 
 .hero-bg-carousel {
   --hero-bg-cycle: 30s;
   --hero-bg-count: 5;
-  background-color: var(--color-bg-primary);
 }
 
 .hero-bg-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+  @apply absolute inset-0 opacity-0;
   animation: hero-bg-slide-fade var(--hero-bg-cycle) linear infinite;
   animation-delay: calc(
     var(--hero-bg-index) * var(--hero-bg-cycle) / var(--hero-bg-count)
@@ -312,8 +258,7 @@ h6 {
 }
 
 .hero-bg-slide-motion {
-  height: 100%;
-  width: 100%;
+  @apply h-full w-full;
   transform: scale(1.08);
   animation: hero-bg-ken-burns 24s ease-in-out infinite alternate;
   will-change: transform;
@@ -431,16 +376,6 @@ h6 {
   }
 }
 
-.hero-tagline .brand-name {
-  font-size: 1em;
-  display: inline;
-  line-height: inherit;
-}
-
-.font-body {
-  font-family: var(--font-family-body);
-}
-
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
@@ -471,14 +406,6 @@ html[data-outdoor-schedule="inactive"]
 }
 
 /* Seasonal schedule blocks (Spring/Fall vs Summer/Winter) */
-.schedule-season-stack {
-  @apply flex flex-col gap-14 md:gap-16;
-}
-
-.schedule-season-header {
-  @apply mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6;
-}
-
 .schedule-season-badge {
   @apply hidden items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide;
 }
@@ -541,14 +468,6 @@ html[data-outdoor-schedule="inactive"]
 }
 
 /* Google Calendar–style schedule grid */
-.schedule-calendar {
-  @apply overflow-hidden rounded-xl border border-border-primary bg-bg-secondary;
-}
-
-.schedule-desktop {
-  @apply overflow-x-hidden;
-}
-
 .schedule-calendar-grid {
   display: grid;
   width: 100%;
@@ -558,222 +477,6 @@ html[data-outdoor-schedule="inactive"]
       minmax(0, 1fr)
     );
   grid-template-rows: auto minmax(0, 1fr);
-}
-
-/* Phone day picker (M T W …) */
-.schedule-day-toolbar {
-  @apply border-b border-border-primary/60 bg-bg-primary px-4 py-2.5;
-}
-
-.schedule-day-tabs {
-  @apply flex justify-center gap-2;
-}
-
-.schedule-day-tab {
-  @apply flex h-9 min-w-9 shrink-0 items-center justify-center rounded-full border border-border-primary/60 bg-bg-secondary px-2 text-sm font-semibold text-text-tertiary transition-colors;
-}
-
-.schedule-day-tab-letter {
-  @apply sm:hidden;
-}
-
-.schedule-day-tab-short {
-  @apply hidden text-xs uppercase sm:inline;
-}
-
-.schedule-day-tab.is-active,
-.schedule-day-tab[aria-selected="true"] {
-  @apply border-primary bg-primary/15 text-primary;
-}
-
-/* Service cards — coming soon overlay */
-.service-coming-soon {
-  @apply relative;
-}
-
-.service-coming-soon__content {
-  @apply opacity-45 grayscale saturate-50;
-}
-
-.service-coming-soon__overlay {
-  @apply pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-bg-primary/55 p-6 text-center;
-}
-
-.service-coming-soon__label {
-  @apply max-w-xs text-lg font-bold leading-snug text-text-primary sm:text-xl;
-}
-
-/* Site data tables (pricing, certifications, nutrition) */
-.site-table-shell {
-  @apply min-w-0 overflow-hidden;
-}
-
-.site-table-card {
-  @apply min-w-0 overflow-hidden bg-bg-primary rounded-xl border border-border-primary;
-}
-
-.site-table-card:has(.certifications-table) {
-  overflow: visible;
-}
-
-.site-table {
-  @apply w-full;
-}
-
-.site-table th,
-.site-table td {
-  @apply px-4 py-4 sm:px-6;
-}
-
-.site-table thead th {
-  @apply text-sm font-semibold text-text-primary sm:text-base;
-}
-
-.site-table tbody {
-  @apply text-text-secondary;
-}
-
-.site-table--wide {
-  @apply min-w-[640px] table-fixed;
-}
-
-.site-table--auto {
-  @apply table-auto;
-}
-
-.site-table--cells-top td {
-  @apply align-top;
-}
-
-.site-table--wide tbody td:first-child {
-  @apply font-medium text-text-primary;
-}
-
-.site-table__total {
-  @apply text-right;
-}
-
-.site-table__total-value {
-  @apply font-bold text-primary tabular-nums;
-}
-
-.site-table__col-institution {
-  @apply md:min-w-40 md:w-40;
-}
-
-.site-table__col-fit {
-  @apply w-0 whitespace-nowrap;
-}
-
-.site-table__institution-cell {
-  @apply w-0 whitespace-nowrap align-middle pr-3 sm:pr-4 md:min-w-40 md:w-40;
-}
-
-.site-table__institution-cell--merged {
-  @apply align-middle overflow-visible;
-}
-
-.site-table__institution-merged-inner {
-  @apply flex min-h-full flex-col justify-center;
-}
-
-.site-table__institution-acronym {
-  @apply text-sm font-semibold text-text-primary md:hidden;
-}
-
-.site-table__status-cell {
-  @apply w-0 whitespace-nowrap align-middle pl-2 text-left sm:pl-4;
-}
-
-.site-table__fill-cell {
-  @apply min-w-0 font-medium text-text-primary;
-}
-
-.site-table__service-col {
-  @apply w-[26%] min-w-30 font-medium text-text-primary;
-}
-
-.site-table__included-col {
-  @apply text-sm leading-relaxed;
-}
-
-.site-table__price-col {
-  @apply w-22 whitespace-nowrap text-right;
-}
-
-.cert-institution-logo {
-  @apply relative box-border inline-flex h-10 w-40 shrink-0 cursor-default items-center justify-center rounded-lg border border-border-primary/40 bg-white px-3 py-2;
-}
-
-.cert-institution-logo__img {
-  @apply h-7 w-full max-w-full object-contain object-center;
-}
-
-.cert-institution-tooltip {
-  @apply pointer-events-none absolute left-1/2 top-full z-50 mt-2 box-border w-52 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-border-primary bg-bg-tertiary px-3 py-2 text-center text-xs font-medium leading-snug text-text-primary opacity-0 shadow-md transition-opacity duration-150;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.cert-institution-logo:hover .cert-institution-tooltip,
-.cert-institution-logo:focus-visible .cert-institution-tooltip {
-  @apply opacity-100;
-}
-
-/* Pricing tables: compact layout with swappable center column */
-.pricing-metric-tabs {
-  @apply flex flex-wrap justify-center gap-2;
-}
-
-.pricing-metric-tab {
-  @apply rounded-lg border border-border-primary/60 bg-bg-secondary px-2.5 py-2 text-xs font-semibold text-text-tertiary transition-colors sm:px-3 sm:text-sm;
-}
-
-.pricing-metric-tab-long {
-  @apply hidden sm:inline;
-}
-
-.pricing-metric-tab-short {
-  @apply sm:hidden;
-}
-
-.pricing-metric-tab.is-active,
-.pricing-metric-tab[aria-selected="true"] {
-  @apply border-primary bg-primary/15 text-primary;
-}
-
-.pricing-compact-table-wrap {
-  @apply min-w-0;
-}
-
-.pricing-compact-table .pricing-compact-edge {
-  @apply bg-bg-primary;
-}
-
-.pricing-group-tabs {
-  @apply flex flex-wrap justify-center gap-2 sm:gap-3;
-}
-
-.pricing-group-tab {
-  @apply inline-flex min-w-13 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border-primary/60 bg-bg-secondary px-4 py-2.5 text-lg font-bold tabular-nums text-text-tertiary transition-all duration-200 sm:min-w-15 sm:gap-2 sm:px-5 sm:py-3 sm:text-xl;
-}
-
-.pricing-group-tab:hover {
-  @apply border-primary bg-bg-primary text-primary;
-}
-
-.pricing-group-tab.is-active:hover,
-.pricing-group-tab[aria-selected="true"]:hover {
-  @apply border-primary bg-primary/20 text-primary;
-}
-
-.pricing-group-tab-icon {
-  @apply text-base leading-none sm:text-lg;
-}
-
-.pricing-group-tab.is-active,
-.pricing-group-tab[aria-selected="true"] {
-  @apply border-primary bg-primary/15 text-primary;
 }
 
 /* Phone: fixed time gutter + swipe day columns only */
@@ -863,19 +566,12 @@ html[data-outdoor-schedule="inactive"]
   @apply text-text-muted opacity-70;
 }
 
-.schedule-day-tab--closed {
-  @apply border-border-primary/40 text-text-muted opacity-70;
-}
-
 .schedule-hour-line {
   @apply pointer-events-none absolute right-0 left-0 border-t border-border-primary/25;
 }
 
 .schedule-event {
-  @apply absolute z-10 flex min-h-0 flex-col overflow-hidden rounded-md border-0 px-1.5 py-1 text-left shadow-sm sm:px-2 sm:py-1.5;
-  left: 4px;
-  right: 4px;
-  max-width: calc(100% - 8px);
+  @apply absolute inset-x-1 z-10 flex min-h-0 max-w-[calc(100%-0.5rem)] flex-col overflow-hidden rounded-md border-0 px-1.5 py-1 text-left shadow-sm sm:px-2 sm:py-1.5;
 }
 
 .schedule-event--brand {
@@ -896,70 +592,6 @@ html[data-outdoor-schedule="inactive"]
 
 .schedule-event-title {
   @apply truncate text-[11px] font-semibold leading-tight sm:text-xs;
-}
-
-/* Printable client onboarding forms */
-.print-form-line {
-  @apply h-9 border-b border-border-primary;
-}
-
-.print-form-lines {
-  @apply min-h-24 border border-border-primary rounded-md;
-}
-
-.print-form-lines--tall {
-  @apply min-h-32;
-}
-
-.print-signature-box {
-  @apply flex min-h-32 items-center justify-center rounded-md border-2 border-dashed border-border-primary bg-bg-secondary/30 px-4 py-6;
-}
-
-.print-form-lines--parq-details {
-  @apply min-h-48;
-}
-
-@media print {
-  .print-page-break {
-    break-before: page;
-    border: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    height: 0;
-    visibility: hidden;
-  }
-}
-
-
-@media print {
-  header,
-  footer,
-  .no-print {
-    display: none !important;
-  }
-
-  .print-form-page {
-    padding: 0 !important;
-    background: white !important;
-  }
-
-  .print-form {
-    border: none !important;
-    background: white !important;
-    color: black !important;
-    box-shadow: none !important;
-  }
-
-  .print-form .text-text-primary,
-  .print-form .text-text-secondary,
-  .print-form .text-text-tertiary {
-    color: black !important;
-  }
-
-  .print-form-line,
-  .print-form-lines {
-    border-color: #333 !important;
-  }
 }
 
 .schedule-event-time {

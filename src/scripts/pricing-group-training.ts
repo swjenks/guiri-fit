@@ -4,7 +4,6 @@ function showGroupPanel(root: HTMLElement, groupId: string) {
   root.querySelectorAll<HTMLElement>("[data-pricing-group-tab]").forEach((tab) => {
     const active = tab.dataset.pricingGroupTab === groupId;
     tab.setAttribute("aria-selected", active ? "true" : "false");
-    tab.classList.toggle("is-active", active);
   });
 
   root.querySelectorAll<HTMLElement>("[data-pricing-group-panel]").forEach((panel) => {

@@ -21,7 +21,6 @@ function setCompactMetric(root: HTMLElement, metric: PricingMetric) {
   root.querySelectorAll<HTMLElement>("[data-pricing-metric-tab]").forEach((tab) => {
     const active = tab.dataset.pricingMetricTab === metric;
     tab.setAttribute("aria-selected", active ? "true" : "false");
-    tab.classList.toggle("is-active", active);
   });
 
   const header = root.querySelector<HTMLElement>("[data-pricing-metric-header]");

@@ -28,7 +28,8 @@ const {
   logos,
 } = Astro.props;
 
-const rowClass = "site-table__row";
+const badgeClass =
+  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wide";
 
 const totalRows = issuers.reduce(
   (sum, issuer) => sum + issuer.certifications.length,
@@ -36,7 +37,6 @@ const totalRows = issuers.reduce(
 );
 
 let rowIndex = 0;
-
 ---
 
 <section class="py-20 bg-bg-secondary">
@@ -46,18 +46,18 @@ let rowIndex = 0;
     </h2>
 
     <div class="max-w-5xl mx-auto min-w-0">
-      <div class="site-table-card">
-        <table class="site-table site-table--auto certifications-table">
+      <div class="min-w-0 overflow-visible rounded-xl border border-border-primary bg-bg-primary">
+        <table class="w-full table-auto">
           <thead>
             <tr class="border-b border-border-primary">
-              <th class="site-table__col-institution text-left">
+              <th class="px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base md:min-w-40 md:w-40">
                 {institutionLabel}
               </th>
-              <th class="text-left">{certificationLabel}</th>
-              <th class="site-table__col-fit text-left">{statusLabel}</th>
+              <th class="px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{certificationLabel}</th>
+              <th class="w-0 whitespace-nowrap px-4 py-4 text-left text-sm font-semibold text-text-primary sm:px-6 sm:text-base">{statusLabel}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="text-text-secondary">
             {
               issuers.flatMap((issuer) =>
                 issuer.certifications.map((cert, certIndex) => {
@@ -69,7 +69,6 @@ let rowIndex = 0;
                     <tr
                       data-cert-group={issuer.logo}
                       class:list={[
-                        rowClass,
                         !isLastRow ? "border-b border-border-primary/50" : "",
                       ]}
                     >
@@ -77,15 +76,15 @@ let rowIndex = 0;
                         <td
                           rowspan={groupSize}
                           data-cert-group={issuer.logo}
-                          class="site-table__institution-cell site-table__institution-cell--merged"
+                          class="w-0 overflow-visible whitespace-nowrap px-4 py-4 pr-3 align-middle sm:px-6 sm:pr-4 md:min-w-40 md:w-40"
                         >
-                          <div class="site-table__institution-merged-inner">
-                            <span class="site-table__institution-acronym">
+                          <div class="flex min-h-full flex-col justify-center">
+                            <span class="text-sm font-semibold text-text-primary md:hidden">
                               {issuer.institutionShort}
                             </span>
                             <span class="hidden md:block">
                               <span
-                                class="cert-institution-logo"
+                                class="group/logo relative box-border inline-flex h-10 w-40 shrink-0 cursor-default items-center justify-center rounded-lg border border-border-primary/40 bg-white px-3 py-2"
                                 tabindex="0"
                                 aria-label={issuer.institute}
                               >
@@ -94,11 +93,11 @@ let rowIndex = 0;
                                   alt=""
                                   width={158}
                                   height={32}
-                                  class="cert-institution-logo__img"
+                                  class="h-7 w-full max-w-full object-contain object-center"
                                   aria-hidden="true"
                                 />
                                 <span
-                                  class="cert-institution-tooltip"
+                                  class="pointer-events-none absolute left-1/2 top-full z-50 mt-2 box-border w-52 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-border-primary bg-bg-tertiary px-3 py-2 text-center text-xs font-medium leading-snug wrap-anywhere whitespace-normal text-text-primary opacity-0 shadow-md transition-opacity duration-150 group-hover/logo:opacity-100 group-focus-visible/logo:opacity-100"
                                   role="tooltip"
                                 >
                                   {issuer.institute}
@@ -111,14 +110,24 @@ let rowIndex = 0;
                           </div>
                         </td>
                       ) : null}
-                      <td class="site-table__fill-cell">{cert.name}</td>
-                      <td class="site-table__status-cell">
+                      <td class="min-w-0 px-4 py-4 font-medium text-text-primary sm:px-6">{cert.name}</td>
+                      <td class="w-0 whitespace-nowrap px-4 py-4 pl-2 text-left align-middle sm:px-6 sm:pl-4">
                         {cert.inProgress ? (
-                          <span class="cert-status-badge cert-status-badge--progress">
+                          <span
+                            class:list={[
+                              badgeClass,
+                              "border-primary/35 bg-primary/10 text-text-secondary",
+                            ]}
+                          >
                             {inProgressLabel}
                           </span>
                         ) : (
-                          <span class="cert-status-badge cert-status-badge--certified">
+                          <span
+                            class:list={[
+                              badgeClass,
+                              "border-border-primary/50 bg-bg-secondary text-text-secondary",
+                            ]}
+                          >
                             {certifiedLabel}
                           </span>
                         )}
@@ -134,4 +143,3 @@ let rowIndex = 0;
     </div>
   </div>
 </section>
-

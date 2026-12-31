@@ -1,9 +1,9 @@
 ---
 import LegalPageView from "../../components/legal/LegalPageView.astro";
-import type { Locale } from "../../i18n/config";
+import { resolveLocale } from "../../i18n/config";
 import { getLegal } from "../../i18n/legal";
 
-const locale = (Astro.currentLocale ?? "en") as Locale;
+const locale = resolveLocale(Astro.currentLocale);
 const { privacy } = getLegal(locale);
 ---
 

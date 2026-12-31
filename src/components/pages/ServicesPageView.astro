@@ -1,0 +1,143 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { resolveLocale } from "../../i18n/config";
+import { getSiteContent } from "../../data/getSiteContent";
+import { getServicePageImage } from "../../data/serviceImages";
+
+const locale = resolveLocale(Astro.currentLocale);
+const {
+  classes,
+  isServiceComingSoon,
+  serviceComingSoonMessage,
+  siteData,
+  serviceCta,
+  pages,
+} = getSiteContent(locale);
+const copy = pages.services;
+---
+
+<Layout
+  title={`${copy.heroTitle} - ${siteData.name}`}
+  description={copy.metaDescription}
+>
+  <section class="page-hero-bg">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto mb-16 max-w-3xl text-center">
+        <h1 class="mb-6 text-3xl font-bold text-text-primary md:text-4xl">
+          {copy.heroTitle}
+        </h1>
+        <p class="text-xl text-text-secondary">{copy.heroDetail}</p>
+      </div>
+
+      <div class="space-y-16">
+        {
+          classes.map((classItem) => {
+            const comingSoon = isServiceComingSoon(classItem.slug);
+
+            return (
+              <div
+                id={`service-${classItem.slug}`}
+                class:list={[
+                  "card-static scroll-mt-28 overflow-hidden",
+                  comingSoon && "relative",
+                ]}
+              >
+                {comingSoon && (
+                  <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-bg-primary/55 p-6 text-center">
+                    <p class="max-w-xs text-lg font-bold leading-snug text-text-primary sm:text-xl">
+                      {serviceComingSoonMessage}
+                    </p>
+                  </div>
+                )}
+                <div
+                  class:list={[
+                    "grid grid-cols-1 lg:grid-cols-2",
+                    comingSoon && "opacity-45 grayscale saturate-50",
+                  ]}
+                >
+                  <div class="relative h-64 lg:h-auto lg:min-h-[400px]">
+                    <img
+                      src={getServicePageImage(classItem.slug)}
+                      alt={classItem.name}
+                      class="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="p-8 lg:p-12">
+                    <h2 class="mb-4 text-3xl font-bold text-text-primary">
+                      {classItem.name}
+                    </h2>
+                    <p class="mb-6 leading-relaxed text-text-secondary">
+                      {classItem.detailedDescription}
+                    </p>
+
+                    <div class="mb-6 grid grid-cols-2 gap-4">
+                      <div>
+                        <p class="mb-1 text-sm text-text-tertiary">
+                          {copy.durationLabel}
+                        </p>
+                        <p class="font-semibold text-text-primary">
+                          {classItem.duration}
+                        </p>
+                      </div>
+                      <div>
+                        <p class="mb-1 text-sm text-text-tertiary">
+                          {copy.difficultyLabel}
+                        </p>
+                        <p class="font-semibold text-text-primary">
+                          {classItem.difficulty}
+                        </p>
+                      </div>
+                    </div>
+
+                    <h3 class="mb-3 text-lg font-bold text-text-primary">
+                      {copy.benefitsLabel}
+                    </h3>
+                    <ul class="mb-6 space-y-2">
+                      {classItem.benefits.map((benefit) => (
+                        <li class="flex items-start gap-2 text-text-secondary">
+                          <i class="ri-check-line mt-1 shrink-0 text-primary" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <h3 class="mb-3 text-lg font-bold text-text-primary">
+                      {copy.whatToExpectLabel}
+                    </h3>
+                    <p class="mb-8 leading-relaxed text-text-secondary">
+                      {classItem.whatToExpect}
+                    </p>
+
+                    {!comingSoon &&
+                      (() => {
+                        const cta = serviceCta(classItem.slug);
+                        return (
+                          <a
+                            href={cta.href}
+                            class="btn-interactive inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-bg-primary hover:bg-primary-hover"
+                            {...(cta.external
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                          >
+                            {cta.label}
+                            <i
+                              class={
+                                classItem.slug === "community"
+                                  ? "ri-whatsapp-line"
+                                  : "ri-arrow-right-line"
+                              }
+                            />
+                          </a>
+                        );
+                      })()}
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

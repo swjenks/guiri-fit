@@ -260,44 +260,6 @@ export const spanishContent = {
       rating: 5,
     },
   ],
-  successStories: [
-    {
-      name: "Jessica Martinez",
-      age: 32,
-      duration: "8 meses",
-      result: "Perdió 20 kg",
-      story:
-        "Al principio dudaba, pero GUIRIFIT cambió mi vida. Entrenadores y comunidad me mantuvieron motivada.",
-      beforeImage:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=600&fit=crop&q=80",
-      afterImage:
-        "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=600&fit=crop&q=80",
-    },
-    {
-      name: "David Thompson",
-      age: 28,
-      duration: "6 meses",
-      result: "Ganó 9 kg de músculo",
-      story:
-        "El programa de fuerza y la nutrición me ayudaron a lograr el físico que buscaba.",
-      beforeImage:
-        "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&h=600&fit=crop&q=80",
-      afterImage:
-        "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=400&h=600&fit=crop&q=80",
-    },
-    {
-      name: "Lisa Anderson",
-      age: 35,
-      duration: "1 año",
-      result: "Completó su primer maratón",
-      story:
-        "De no correr a terminar un maratón: los programas de cardio y las clases me dieron resistencia y confianza.",
-      beforeImage:
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=600&fit=crop&q=80",
-      afterImage:
-        "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=600&fit=crop&q=80",
-    },
-  ],
   trainers: [
     {
       name: "Coach Shawn",
@@ -420,13 +382,13 @@ export const spanishContent = {
       },
     ],
     freeSeasonalClass: {
-      title: "Clase grupal de temporada gratis",
+      title: "Primera clase gratis",
       description:
-        "¡Clientes nuevos pueden probar una clase de temporada gratis!",
+        "¡Los clientes nuevos pueden probar una clase GUIRIFIT o al aire libre gratis!",
     },
     freeConsultation: {
       title: "Consulta gratuita de 20 minutos",
-      description: "Válida para GUIRIFIT y entrenamiento personal.",
+      description: "Válida solo para opciones de entrenamiento personal.",
     },
   },
   pricingFaqs: [
